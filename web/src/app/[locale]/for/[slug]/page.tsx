@@ -139,8 +139,8 @@ export default async function PlatformPage({ params }: { params: Params }) {
           </div>
         </section>
 
-        <nav aria-label={locale === "en" ? "Other platforms" : "Otras plataformas"} className="mt-14 border-t border-border pt-8 text-sm text-muted">
-          <p className="mb-3">{locale === "en" ? "Also works with:" : "También funciona con:"}</p>
+        <nav aria-label={locale === "en" ? "More CloakView pages" : "Más páginas de CloakView"} className="mt-14 border-t border-border pt-8 text-sm text-muted">
+          <p className="mb-3">{locale === "en" ? "Explore CloakView for:" : "Explora CloakView para:"}</p>
           <ul className="flex flex-wrap gap-4">
             {others.map((other) => (
               <li key={other}>

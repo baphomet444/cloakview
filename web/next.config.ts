@@ -4,6 +4,10 @@ import { siteConfig } from "./src/site.config";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  experimental: {
+    // Root layout vive en app/[locale]: sin esto, las URLs sin ruta caen en el 404 por defecto de Next.
+    globalNotFound: true,
+  },
   partialPrefetching: true,
   // The website assistant reads the guide at runtime to answer from it
   // (src/lib/assistant-knowledge.ts): ship those files with its function.
