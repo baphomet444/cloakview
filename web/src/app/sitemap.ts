@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/site.config";
 import { guidePath, guideSlugs } from "@/lib/guide";
 import { comparePath, compareSlugs } from "@/content/compare";
+import { platformSlugs } from "@/content/platforms";
 import changelog from "@/content/changelog.json";
 
 const paths = [
@@ -10,6 +11,7 @@ const paths = [
   ...guideSlugs.map((slug) => guidePath("en", slug)),
   comparePath("en"),
   ...compareSlugs.map((slug) => comparePath("en", slug)),
+  ...platformSlugs.map((slug) => `/for/${slug}`),
 ];
 
 // The newest dated release: the changelog and the download page change when one ships.

@@ -20,7 +20,7 @@ export function ogImages(locale: Locale, alt: string): OpenGraphImages {
 
 /** The large-image card, so links shared on X show the image rather than a thumbnail. */
 export function twitterCard(locale: Locale, alt: string): Metadata["twitter"] {
-  return { card: "summary_large_image", images: [{ url: `/${locale}/opengraph-image`, alt }] };
+  return { card: "summary_large_image", site: "@CloakViewPro", creator: "@CloakViewPro", images: [{ url: `/${locale}/opengraph-image`, alt }] };
 }
 
 /** `og:locale` for a site locale. */
