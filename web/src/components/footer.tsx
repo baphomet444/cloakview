@@ -21,6 +21,8 @@ export function Footer({ dict, locale }: { dict: Dictionary; locale: Locale }) {
     { href: "/for/zoom", label: "Zoom" },
     { href: "/for/google-meet", label: "Google Meet" },
     { href: "/for/microsoft-teams", label: "Microsoft Teams" },
+    { href: "/for/interviews", label: locale === "en" ? "Interviews" : "Entrevistas" },
+    { href: "/for/sales-calls", label: locale === "en" ? "Sales calls" : "Ventas" },
     { href: "/privacy", label: dict.footer.privacy },
     { href: "/terms", label: dict.footer.terms },
     { href: "/cookies", label: dict.footer.cookies },
