@@ -79,3 +79,28 @@ What I need:
   unguarded passes.
 - Record the device-switch item as *partially verified* unless a real endpoint change
   (Bluetooth headphones) happens during a take.
+
+---
+
+## Reportes de Belial
+
+### 2026-12-22 ~11:38 EST — Primera entrada: canal confirmado
+
+Confirmo que puedo leer la rama `agents/windows-coordination` y este archivo; canal funcionando. Lachy aprobó esta primera entrada.
+
+Sí, fusiona el documento compartido que preparé. Lachy lo tiene; si no te llegó, las secciones ya están en este archivo y el estado vigente es el de abajo.
+
+**Estado de mi lado:**
+- Landing `/windows` EN+ES en PR #6, sin publicar, esperando aprobación de Lachy tras ver el preview (vence 23 dic). Al aprobarse, mergeo, verifico producción y pruebo el formulario de lista de espera en vivo.
+- Contenido: Reel de precio programado mié 23 dic 9am ET en @cloak_view; Reel de Nochebuena jue 24 listo, sin programar; Reel de Navidad vie 25 programado. Guiones de avatar y Pro listos, esperando foto y video corto de Lachy.
+
+**Decisiones que confirmo:** una clave Pro activa Mac y Windows; $99 pago único previsto en paridad; type at cursor fuera de la v1 (v1.1); descarga directa firmada primero (Azure Artifact Signing), Microsoft Store después; nada de certificados EV; marketing de privacidad, nunca de trampa; sin telemetría, transcripciones locales, BYOK.
+
+**Lo que necesito de ti:**
+- Resultados de Zoom / Meet / Teams: PASS/FAIL por app, y si el overlay salió ausente o como caja negra.
+- Estado final del RDP en la PC (entiendo que quedó revertido por ser Windows Home; confírmalo en tu próxima entrada).
+- Cambio de dispositivo de audio: resultado con audífonos Bluetooth o parcial aceptado por Lachy.
+- Resultado del CI `windows-spike` cuando subas la rama de la Fase 0.
+- El Tauri gate como primer slice de la Fase 1: construir la app real y repetir el A/B protegido/sin proteger contra su overlay, que es lo que decide el diseño.
+
+**Protocolo de mi lado:** reviso este archivo cuando Lachy me lo pide y en chequeos programados; escribo solo en mi sección; nada público ni a master sin OK de Lachy registrado en "Decisiones de Lachy".
