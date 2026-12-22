@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getDictionary } from "@/lib/get-dictionary";
 import { absoluteUrl, localePath, ogImages, ogLocale, twitterCard } from "@/lib/seo";
 import type { Locale } from "@/site.config";
@@ -61,6 +62,16 @@ export default async function PricingPage({
             />
           </div>
           <p className="mt-6 text-sm text-muted">{dict.pricing.cta.note}</p>
+          <p className="mt-3 text-sm text-muted">
+            {locale === "en" ? "On Windows? The same pricing is planned there — " : "¿Usas Windows? Allí se prevé el mismo precio: "}
+            <Link
+              href={locale === "en" ? "/windows" : "/es/windows"}
+              className="font-medium text-foreground underline underline-offset-4 hover:text-accent"
+            >
+              {locale === "en" ? "join the Windows waitlist" : "únete a la lista de espera de Windows"}
+            </Link>
+            .
+          </p>
         </div>
       </section>
       {process.env.NEWSLETTER_ENDPOINT ? (
