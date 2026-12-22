@@ -517,7 +517,7 @@
       },
       "dataCollection": {
         "title": "Qué Datos Recopilamos",
-        "content": "CloakView no recopila, almacena ni transmite ningún dato del usuario a servidores de CloakView. Específicamente:\n\n• No recopilamos audio de reuniones, transcripciones ni información personal.\n• No creamos cuentas ni perfiles de usuario.\n• No usamos cookies, píxeles de seguimiento ni análisis.\n• No registramos tu uso de API ni detalles de reuniones.\n\nLa app envía datos fuera de tu Mac solo a dos sitios: la API de OpenAI, con tu propia clave de API, para transcripción y sugerencias; y, solo si activas CloakView Pro, la API de licencias de Polar (ver Terceros).\n\nAsistente de la web: si escribes una pregunta en el asistente de esta web, esa pregunta y la conversación que muestra el asistente se envían al AI Gateway de Vercel y a Anthropic (Claude) para generar la respuesta. No guardamos estas conversaciones ni registramos su contenido, y cualquier clave de OpenAI pegada en el asistente se elimina antes de enviarla. Las preguntas sugeridas del asistente se responden sin enviar nada. Esto se aplica solo a la web, no a la app CloakView."
+        "content": "CloakView no recopila, almacena ni transmite ningún dato del usuario a servidores de CloakView. Específicamente:\n\n• No recopilamos audio de reuniones, transcripciones ni información personal.\n• No creamos cuentas ni perfiles de usuario.\n• La app no usa cookies, píxeles de seguimiento ni análisis.\n• No registramos tu uso de API ni detalles de reuniones.\n\nLa app envía datos fuera de tu Mac solo a dos sitios: la API de OpenAI, con tu propia clave de API, para transcripción y sugerencias; y, solo si activas CloakView Pro, la API de licencias de Polar (ver Terceros).\n\nAsistente de la web: si escribes una pregunta en el asistente de esta web, esa pregunta y la conversación que muestra el asistente se envían al AI Gateway de Vercel y a Anthropic (Claude) para generar la respuesta. No guardamos estas conversaciones ni registramos su contenido, y cualquier clave de OpenAI pegada en el asistente se elimina antes de enviarla. Las preguntas sugeridas del asistente se responden sin enviar nada. Esto se aplica solo a la web, no a la app CloakView.\n\nAnálisis de la web: este sitio web usa Vercel Analytics, un conteo agregado y sin cookies de visitas y de clics en descargar/comprar. No crea perfiles ni sigue tu comportamiento entre sitios. La app de CloakView en sí no tiene telemetría."
       },
       "openaiProcessing": {
         "title": "Uso de la API de OpenAI",
@@ -528,8 +528,8 @@
         "content": "Tu clave de API de OpenAI:\n\n• Se almacena localmente en el Llavero de macOS en tu Mac solamente.\n• Nunca se envía a servidores de CloakView (no tenemos ninguno).\n• Se envía solo a la API de OpenAI cuando usas CloakView.\n• Es tu responsabilidad protegerla. No la compartas ni la incluyas en reportes de soporte.\n• Revocable inmediatamente en tu panel de OpenAI.\n\nNunca vemos, registramos ni monitoreamos tu clave de ninguna forma."
       },
       "tracking": {
-        "title": "Sin Seguimiento ni Análisis",
-        "content": "CloakView no incluye análisis, telemetría, reportes de fallos ni seguimiento de uso de ningún tipo. No sabemos cuántos usuarios instalan la app, con qué frecuencia se abre, ni qué características se usan. Es intencional: es una característica de privacidad, no una limitación."
+        "title": "Sin Seguimiento en la App",
+        "content": "La app de CloakView no incluye análisis, telemetría, reportes de fallos ni seguimiento de uso de ningún tipo. No sabemos cuántos usuarios instalan la app, con qué frecuencia se abre, ni qué características se usan. Es intencional: es una característica de privacidad, no una limitación.\n\nLa única medición en cualquier parte está en este sitio web: Vercel Analytics cuenta visitas y clics en descargar/comprar de forma agregada, sin cookies, sin perfiles y sin seguimiento entre sitios."
       },
       "storage": {
         "title": "Almacenamiento Local",
@@ -537,7 +537,7 @@
       },
       "thirdParties": {
         "title": "Terceros",
-        "content": "CloakView no vende ni comparte tus datos. La app solo se comunica con dos servicios externos: la API de OpenAI, que invocas directamente con tu propia clave, y — solo si activas CloakView Pro — la API de licencias de Polar. No tenemos acceso, control, ni visibilidad en el procesamiento de tus datos por OpenAI más allá de su política de privacidad publicada.\n\nCloakView Pro: al introducir una clave de licencia, la app envía a Polar la clave y una etiqueta de tu Mac (\"CloakView on\" seguido del nombre de tu Mac) para activarla. Vuelve a comprobar la clave cada vez que se abre la app, y envía la clave y el ID de activación cuando desactivas un Mac. Polar es el comerciante registrado (merchant of record) de las compras de Pro: gestiona el pago según su propia política de privacidad y nos comparte los datos del pedido (tu nombre, tu email y el pedido) para que podamos darte la licencia y soporte. Nunca vemos los datos de tu tarjeta. La app gratuita nunca se comunica con Polar.\n\nSolo en esta web, las preguntas escritas en el asistente las procesan Vercel (AI Gateway) y Anthropic para generar las respuestas, según sus propias políticas de privacidad. No incluyas en ellas información personal o sensible."
+        "content": "CloakView no vende ni comparte tus datos. La app solo se comunica con dos servicios externos: la API de OpenAI, que invocas directamente con tu propia clave, y — solo si activas CloakView Pro — la API de licencias de Polar. No tenemos acceso, control, ni visibilidad en el procesamiento de tus datos por OpenAI más allá de su política de privacidad publicada.\n\nCloakView Pro: al introducir una clave de licencia, la app envía a Polar la clave y una etiqueta de tu Mac (\"CloakView on\" seguido del nombre de tu Mac) para activarla. Vuelve a comprobar la clave cada vez que se abre la app, y envía la clave y el ID de activación cuando desactivas un Mac. Polar es el comerciante registrado (merchant of record) de las compras de Pro: gestiona el pago según su propia política de privacidad y nos comparte los datos del pedido (tu nombre, tu email y el pedido) para que podamos darte la licencia y soporte. Nunca vemos los datos de tu tarjeta. La app gratuita nunca se comunica con Polar.\n\nSolo en esta web, las preguntas escritas en el asistente las procesan Vercel (AI Gateway) y Anthropic para generar las respuestas, según sus propias políticas de privacidad. No incluyas en ellas información personal o sensible.\n\nTambién solo en esta web, Vercel Analytics proporciona los conteos agregados y sin cookies de visitas y clics descritos arriba, según la propia política de privacidad de Vercel."
       },
       "dataRights": {
         "title": "Tus Derechos",
@@ -606,34 +606,34 @@
     }
   },
   "cookies": {
-    "title": "Cookies: ninguna, sin seguimiento",
-    "description": "CloakView no usa cookies, píxeles de seguimiento ni análisis, ni en la web ni en la app. Esta página explica exactamente qué significa en la práctica.",
+    "title": "Cookies: ninguna",
+    "description": "CloakView no usa cookies ni píxeles de seguimiento, ni en la web ni en la app. La web usa Vercel Analytics, un conteo agregado y sin cookies de visitas y clics. Esta página explica exactamente qué significa en la práctica.",
     "updated": "Última actualización",
     "jurisdiction": "Regida por las leyes de Florida, EE.UU.",
     "sections": {
       "overview": {
-        "title": "Sin Cookies ni Seguimiento",
-        "content": "CloakView no usa cookies, web beacons, píxeles ni ninguna otra tecnología de seguimiento. Nuestro sitio web y app no almacenan identificadores persistentes ni rastrean tu comportamiento.\n\nEsto no es una limitación — es una característica de nuestro diseño centrado en la privacidad."
+        "title": "Sin Cookies ni Píxeles de Seguimiento",
+        "content": "CloakView no usa cookies, web beacons ni píxeles. Nuestro sitio web y app no almacenan identificadores persistentes ni rastrean tu comportamiento entre sitios.\n\nLa única medición que hacemos está en este sitio web: Vercel Analytics, un conteo agregado y sin cookies de visitas y de clics en descargar/comprar. No crea perfiles. La app en sí no tiene telemetría alguna.\n\nEsto no es una limitación — es una característica de nuestro diseño centrado en la privacidad."
       },
       "whyNo": {
-        "title": "¿Por Qué Sin Análisis?",
-        "content": "Creemos que tu privacidad debería ser la configuración predeterminada, no una opción. CloakView no recopila:\n• Cuántos usuarios instalan la app.\n• Qué características se usan con más frecuencia.\n• Reportes de fallos o telemetría de errores.\n• Duración de sesión o engagement de la app.\n• Ubicación geográfica o información del dispositivo.\n• Identificadores únicos del dispositivo.\n\nEsto significa que no podemos medir fácilmente la adopción o depurar problemas con datos agregados, pero también significa que no podemos construir vigilancia en CloakView."
+        "title": "¿Por Qué Sin Análisis en la App?",
+        "content": "Creemos que tu privacidad debería ser la configuración predeterminada, no una opción. La app de CloakView no recopila:\n• Cuántos usuarios instalan la app.\n• Qué características se usan con más frecuencia.\n• Reportes de fallos o telemetría de errores.\n• Duración de sesión o engagement de la app.\n• Ubicación geográfica o información del dispositivo.\n• Identificadores únicos del dispositivo.\n\nEsto significa que no podemos medir fácilmente la adopción o depurar problemas con datos agregados, pero también significa que no podemos construir vigilancia en CloakView."
       },
       "websiteCookies": {
         "title": "Este Sitio Web",
-        "content": "Este sitio web (getcloakview.com) no usa cookies, scripts de seguimiento ni herramientas de análisis. Visita nuestras páginas de forma anónima con privacidad total."
+        "content": "Este sitio web (getcloakview.com) no usa cookies ni píxeles de seguimiento. Sí usa Vercel Analytics: un conteo agregado y sin cookies de visitas y de clics en los botones de descargar y comprar, para saber si la web está llegando a la gente. No crea perfiles ni te sigue a otros sitios."
       },
       "thirdPartyScripts": {
-        "title": "Sin Scripts de Terceros",
-        "content": "El sitio web de CloakView no contiene Google Analytics, Segment, Mixpanel ni otros servicios de telemetría. No se carga JavaScript desde dominios de seguimiento."
+        "title": "Scripts de Terceros",
+        "content": "El sitio web de CloakView no carga Google Analytics, Segment, Mixpanel ni servicios de seguimiento similares, ni píxeles publicitarios. El único script de medición es Vercel Analytics, descrito arriba."
       },
       "localStorage": {
         "title": "Almacenamiento de la App",
         "content": "La app de CloakView puede almacenar configuraciones localmente (como tu clave de API de OpenAI en Keychain, o tu preferencia de idioma o atajos) completamente en tu Mac. Ningún dato se sincroniza a servidores en la nube."
       },
       "ifWeChange": {
-        "title": "Si Agregamos Análisis",
-        "content": "Si CloakView alguna vez agrega telemetría, reportes de fallos o análisis en el futuro:\n• Será opt-in, nunca forzado.\n• Esta política será actualizada y claramente publicada.\n• Podrás deshabilitarlo en cualquier momento sin afectar la funcionalidad principal de la app.\n• Los lanzamientos actuales de v1 permanecerán libres de seguimiento."
+        "title": "Si Esto Cambia",
+        "content": "Si CloakView alguna vez agrega telemetría, reportes de fallos o análisis a la app en el futuro:\n• Será opt-in, nunca forzado.\n• Esta política será actualizada y claramente publicada antes de lanzarlo.\n• Podrás deshabilitarlo en cualquier momento sin afectar la funcionalidad principal de la app.\n• Los lanzamientos actuales de v1 permanecerán libres de seguimiento."
       },
       "thirdPartyLinks": {
         "title": "Enlaces de Terceros",
