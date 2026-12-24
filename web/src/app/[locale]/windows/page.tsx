@@ -124,6 +124,45 @@ export default async function WindowsPage({ params }: { params: Params }) {
           </section>
         ))}
 
+        {/* Comparación Gratis vs Pro: el modelo de Mac hoy, previsto en paridad
+            para Windows. La transcripción en vivo es Gratis; lo Pro es Screen,
+            la traducción en vivo, Notes, el micrófono propio, los diagramas,
+            History con búsqueda y el soporte prioritario. */}
+        <section className="mt-14">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+            {doc.plans.heading}
+          </h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-muted">{doc.plans.intro}</p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="rounded-2xl border border-border p-6">
+              <h3 className="font-display text-xl font-semibold text-foreground">{doc.plans.free.name}</h3>
+              <p className="mt-1 text-lg font-medium text-foreground">{doc.plans.free.price}</p>
+              <ul className="mt-5 space-y-3">
+                {doc.plans.free.features.map((feature) => (
+                  <li key={feature} className="flex gap-2 leading-relaxed text-muted">
+                    <span aria-hidden="true" className="text-foreground">✓</span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative rounded-2xl border-2 border-accent p-6">
+              <h3 className="font-display text-xl font-semibold text-foreground">{doc.plans.pro.name}</h3>
+              <p className="mt-1 text-lg font-medium text-foreground">{doc.plans.pro.price}</p>
+              <p className="mt-4 font-medium text-foreground">{doc.plans.pro.tagline}</p>
+              <ul className="mt-3 space-y-3">
+                {doc.plans.pro.features.map((feature) => (
+                  <li key={feature} className="flex gap-2 leading-relaxed text-muted">
+                    <span aria-hidden="true" className="text-accent">✓</span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">{doc.plans.note}</p>
+        </section>
+
         <section className="mt-14">
           <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
             {doc.faqHeading}

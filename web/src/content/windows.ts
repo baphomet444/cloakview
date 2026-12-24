@@ -17,6 +17,13 @@ export type WindowsDoc = {
   h1: string;
   standfirst: string;
   sections: { title: string; body: string }[];
+  plans: {
+    heading: string;
+    intro: string;
+    free: { name: string; price: string; features: string[] };
+    pro: { name: string; price: string; tagline: string; features: string[] };
+    note: string;
+  };
   faqHeading: string;
   faq: { q: string; a: string }[];
   form: {
@@ -58,6 +65,39 @@ const en: WindowsDoc = {
       body: "The plan is the same as on Mac: free to try with your own OpenAI key (you pay only your own OpenAI usage, typically a few dollars a month), and CloakView Pro as a one-time $99 purchase — not monthly, not yearly. Final Windows pricing will be confirmed at launch; joining the waitlist costs nothing and commits you to nothing.",
     },
   ],
+  plans: {
+    heading: "Free vs Pro: what's the difference?",
+    intro:
+      "The Windows version is planned with the same model as Mac today. Start free, and move to Pro only if you need the extra tools. Both plans use your own OpenAI key, and neither needs an account or a subscription.",
+    free: {
+      name: "Free",
+      price: "$0",
+      features: [
+        "Live transcription of your call — the system audio, what the other participants say",
+        "Answer suggestions in the private overlay only you can see",
+        "No bot joins the call",
+        "Global shortcuts to show and hide the overlay",
+        "English and Spanish",
+        "Transcripts stored locally on your computer",
+        "Your own OpenAI key — no account, no subscription",
+      ],
+    },
+    pro: {
+      name: "Pro",
+      price: "$99 one-time (planned)",
+      tagline: "Everything in Free, plus:",
+      features: [
+        "Screen — CloakView reads a question or task on your screen and suggests what to answer",
+        "Live translation of the conversation",
+        "Notes — your personal context (notes, résumé and goals) shapes the answers",
+        "Transcription of your own microphone — your side of the call too",
+        "Diagrams drawn for you",
+        "History with search across your past meetings",
+        "Priority support — a reply within one business day",
+      ],
+    },
+    note: "Planned for Windows in parity with the Mac version; final Windows pricing will be confirmed at launch. With both plans you pay OpenAI directly for your own usage, at their listed rates.",
+  },
   faqHeading: "Questions",
   faq: [
     {
@@ -120,6 +160,39 @@ const es: WindowsDoc = {
       body: "El plan es el mismo que en Mac: gratis para probar con tu propia clave de OpenAI (pagas solo tu propio uso de OpenAI, normalmente unos pocos dólares al mes), y CloakView Pro como pago único de $99 — sin mensualidad y sin anualidad. El precio final de Windows se confirmará en el lanzamiento; unirte a la lista no cuesta nada ni te compromete a nada.",
     },
   ],
+  plans: {
+    heading: "Gratis vs Pro: ¿cuál es la diferencia?",
+    intro:
+      "La versión de Windows está prevista con el mismo modelo que hoy tiene Mac. Empieza gratis y pasa a Pro solo si necesitas las herramientas extra. Ambos planes usan tu propia clave de OpenAI, y ninguno pide cuenta ni suscripción.",
+    free: {
+      name: "Gratis",
+      price: "$0",
+      features: [
+        "Transcripción en vivo de tu llamada: el audio del sistema, lo que dicen los demás",
+        "Sugerencias de respuesta en el overlay privado que solo tú ves",
+        "Ningún bot entra a la llamada",
+        "Atajos globales para mostrar y ocultar el overlay",
+        "Español e inglés",
+        "Transcripciones guardadas localmente en tu computadora",
+        "Tu propia clave de OpenAI: sin cuenta y sin suscripción",
+      ],
+    },
+    pro: {
+      name: "Pro",
+      price: "$99 pago único (previsto)",
+      tagline: "Todo lo de Gratis, más:",
+      features: [
+        "Screen: CloakView lee una pregunta o tarea de tu pantalla y te sugiere qué responder",
+        "Traducción en vivo de la conversación",
+        "Notes: tu contexto personal (notas, currículum y objetivos) adapta las respuestas",
+        "Transcripción de tu propio micrófono: también tu lado de la llamada",
+        "Diagramas generados para ti",
+        "History con búsqueda en tus reuniones pasadas",
+        "Soporte prioritario: respuesta en 1 día hábil",
+      ],
+    },
+    note: "Previsto para Windows en paridad con la versión de Mac; el precio final de Windows se confirmará en el lanzamiento. En ambos planes pagas a OpenAI directamente por tu propio uso, a sus tarifas publicadas.",
+  },
   faqHeading: "Preguntas",
   faq: [
     {
