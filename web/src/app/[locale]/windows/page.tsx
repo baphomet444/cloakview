@@ -9,6 +9,28 @@ import { NewsletterForm } from "@/components/newsletter-form";
 
 type Params = Promise<{ locale: Locale }>;
 
+/* Marca de agua decorativa: el logotipo de ventana de cuatro paneles en SVG
+   propio (geometría simple, sin assets de Microsoft), translúcido tras el
+   titular. Es fondo, no logotipo en primer plano: aria-hidden, sin eventos
+   de puntero y con el color de primer plano a opacidad mínima para que el
+   texto se lea sin pérdida de contraste. */
+function WindowsWatermark() {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 100 100"
+      fill="currentColor"
+      className="pointer-events-none absolute -top-4 right-0 h-48 w-48 text-foreground opacity-[0.07] sm:h-72 sm:w-72"
+    >
+      <path d="M10 20 L45 16.5 V47 L10 48.5 Z" />
+      <path d="M49 16 L90 12 V43 L49 47 Z" />
+      <path d="M10 52.5 L45 51 V84 L10 80 Z" />
+      <path d="M49 51 L90 47 V88 L49 84 Z" />
+    </svg>
+  );
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const doc = windowsDocs[locale];
@@ -73,20 +95,25 @@ export default async function WindowsPage({ params }: { params: Params }) {
           </ol>
         </nav>
 
-        <p className="inline-flex items-center rounded-full border border-border px-3 py-1 text-sm font-medium text-muted">
-          {doc.badge}
-        </p>
-        <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-          {doc.h1}
-        </h1>
-        <p className="mt-5 max-w-3xl text-xl leading-relaxed text-muted">{doc.standfirst}</p>
+        <div className="relative">
+          <WindowsWatermark />
+          <div className="relative">
+            <p className="inline-flex items-center rounded-full border border-border px-3 py-1 text-sm font-medium text-muted">
+              {doc.badge}
+            </p>
+            <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+              {doc.h1}
+            </h1>
+            <p className="mt-5 max-w-3xl text-xl leading-relaxed text-muted">{doc.standfirst}</p>
 
-        <p className="mt-6 text-sm text-muted">
-          {doc.macNote}{" "}
-          <Link href={dl} className="font-medium text-foreground underline underline-offset-4 hover:text-accent">
-            {doc.macLink}
-          </Link>
-        </p>
+            <p className="mt-6 text-sm text-muted">
+              {doc.macNote}{" "}
+              <Link href={dl} className="font-medium text-foreground underline underline-offset-4 hover:text-accent">
+                {doc.macLink}
+              </Link>
+            </p>
+          </div>
+        </div>
 
         {doc.sections.map((section) => (
           <section key={section.title} className="mt-14">
