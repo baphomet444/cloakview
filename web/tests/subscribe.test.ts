@@ -152,3 +152,33 @@ test("un error del proveedor sale como 502, no como éxito", async () => {
     clearEnv();
   }
 });
+
+test("list=windows viaja como metadato windows-waitlist; valores desconocidos se descartan", async () => {
+  clearEnv();
+  process.env.NEWSLETTER_ENDPOINT = "https://api.buttondown.test/v1/subscribers";
+  process.env.NEWSLETTER_EMAIL_FIELD = "email_address";
+  process.env.NEWSLETTER_METADATA_FIELD = "metadata";
+  const spy = stubFetch(Response.json({ ok: true }, { status: 201 }));
+  try {
+    const ok = await POST(
+      request({ email: "win@example.com", locale: "es", list: "windows" }, "203.0.113.60"),
+    );
+    assert.equal(ok.status, 200);
+    const sent = JSON.parse(String(spy.calls[0].init.body)) as Record<string, unknown>;
+    assert.deepEqual(sent.metadata, {
+      locale: "es",
+      source: "getcloakview.com",
+      list: "windows-waitlist",
+    });
+
+    const bogus = await POST(
+      request({ email: "win2@example.com", list: "texto-libre" }, "203.0.113.61"),
+    );
+    assert.equal(bogus.status, 200);
+    const sent2 = JSON.parse(String(spy.calls[1].init.body)) as Record<string, unknown>;
+    assert.deepEqual(sent2.metadata, { locale: "en", source: "getcloakview.com" });
+  } finally {
+    spy.restore();
+    clearEnv();
+  }
+});

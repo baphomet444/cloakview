@@ -6,7 +6,7 @@ import { platformSlugs } from "@/content/platforms";
 import changelog from "@/content/changelog.json";
 
 const paths = [
-  "/", "/pricing", "/download", "/faq", "/support", "/changelog", "/privacy", "/terms", "/cookies",
+  "/", "/pricing", "/download", "/windows", "/faq", "/support", "/changelog", "/privacy", "/terms", "/cookies",
   guidePath("en"),
   ...guideSlugs.map((slug) => guidePath("en", slug)),
   comparePath("en"),

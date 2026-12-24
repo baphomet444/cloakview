@@ -69,11 +69,14 @@ export async function POST(request: Request): Promise<Response> {
   const email = typeof raw.email === "string" ? raw.email.trim().toLowerCase() : "";
   if (!EMAIL.test(email) || email.length > 254) return json({ error: "invalid-email" }, 400);
   const locale = (body as { locale?: unknown }).locale === "es" ? "es" : "en";
+  // Lista concreta opcional, con whitelist: solo valores conocidos viajan al
+  // proveedor, nunca texto libre del visitante.
+  const list = (body as { list?: unknown }).list === "windows" ? "windows-waitlist" : null;
 
   // El nombre del campo cambia por proveedor (Buttondown usa `email_address`); el
   // resto del payload es el mismo para todos.
   const field = process.env[FIELD_ENV]?.trim() || "email";
-  const extras = { locale, source: "getcloakview.com" };
+  const extras = { locale, source: "getcloakview.com", ...(list ? { list } : {}) };
   // Buttondown rechaza campos extra en el nivel superior (422): con esta variable
   // `locale` y `source` viajan dentro de `metadata`, que sí acepta.
   const meta = process.env[META_ENV]?.trim();
