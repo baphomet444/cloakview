@@ -224,7 +224,46 @@ pub trait Keyboard {
     fn shift_return(&self) -> AppResult<()>;
     /// Paste `text` with ⌘V, leaving the pasteboard as it was.
     fn paste(&self, text: &str) -> AppResult<()>;
+    /// Whether the field took the text. Glass (`mac.rs`) re-reads the focused
+    /// field's Accessibility value and finds it submitted; tests say so.
+    fn paste_unsigned(&self) -> FieldSigned {
+        FieldSigned::Unknown
+    }
     fn frontmost_pid(&self) -> Option<i32>;
+}
+
+/// What re-reading the focused field after a paste says about it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FieldSigned {
+    /// The field's value grew or was replaced: the paste landed.
+    Changed,
+    /// Readable, same value, still focused: the editor dropped the paste.
+    Same,
+    /// Unreadable (browser page content, secure input): no verdict.
+    Unknown,
+}
+
+/// Whether the field still has the text a paste put in it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AfterPaste {
+    Landed,
+    Blocked,
+    Unknown,
+}
+
+pub use self::AfterPaste::{Blocked, Landed, Unknown as Unclear};
+
+/// A field that submitted (or navigated away) while the paste was in flight
+/// counts as landed: the answer went through even though the field is gone.
+pub fn after_paste(signed: FieldSigned, submitted: bool) -> AfterPaste {
+    if submitted {
+        return Landed;
+    }
+    match signed {
+        FieldSigned::Changed => Landed,
+        FieldSigned::Same => Blocked,
+        FieldSigned::Unknown => Unclear,
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -255,30 +294,53 @@ pub fn insert(
     match ready.mode {
         Mode::Code => {
             kb.paste(&ready.text)?;
-            Ok(Outcome::Done)
-        }
-        Mode::Text => {
-            for piece in pieces(&ready.text) {
-                if abort.load(Ordering::SeqCst) || !still_here(kb) {
-                    return Ok(Outcome::Aborted);
-                }
-                let wait = match piece {
-                    Piece::Char(c) => {
-                        kb.type_char(c)?;
-                        rhythm.delay_for(c)
-                    }
-                    Piece::Newline => {
-                        kb.shift_return()?;
-                        rhythm.delay_for('\n')
-                    }
-                };
-                if !wait.is_zero() {
-                    std::thread::sleep(wait);
-                }
+            // An editor that blocks clipboard input drops a ⌘V silently; the
+            // only way to tell is to look at the field afterwards. Re-reading
+            // it costs nothing when the paste landed.
+            // A target that lost its app submitted or navigated away; with no
+            // pid to expect there is nothing to compare against.
+            let submitted = expected_pid.is_some() && kb.frontmost_pid() != expected_pid;
+            let after = after_paste(kb.paste_unsigned(), submitted);
+            if after == Blocked {
+                return type_pieces(kb, &ready.text, expected_pid, abort, rhythm);
             }
             Ok(Outcome::Done)
         }
+        Mode::Text => type_pieces(kb, &ready.text, expected_pid, abort, rhythm),
     }
+}
+
+/// Types `text` one piece at a time; a paste-blocking editor never sees a ⌘V.
+fn type_pieces(
+    kb: &dyn Keyboard,
+    text: &str,
+    expected_pid: Option<i32>,
+    abort: &AtomicBool,
+    rhythm: &mut Rhythm,
+) -> AppResult<Outcome> {
+    let still_here = |kb: &dyn Keyboard| match expected_pid {
+        Some(pid) => kb.frontmost_pid() == Some(pid),
+        None => true,
+    };
+    for piece in pieces(text) {
+        if abort.load(Ordering::SeqCst) || !still_here(kb) {
+            return Ok(Outcome::Aborted);
+        }
+        let wait = match piece {
+            Piece::Char(c) => {
+                kb.type_char(c)?;
+                rhythm.delay_for(c)
+            }
+            Piece::Newline => {
+                kb.shift_return()?;
+                rhythm.delay_for('\n')
+            }
+        };
+        if !wait.is_zero() {
+            std::thread::sleep(wait);
+        }
+    }
+    Ok(Outcome::Done)
 }
 
 #[cfg(test)]
@@ -296,11 +358,14 @@ mod tests {
         calls: Mutex<Vec<String>>,
         pid: Mutex<Option<i32>>,
         hook: Option<(usize, Hook<'a>)>,
+        /// When false the field silently drops a paste, like an editor that
+        /// blocks clipboard input.
+        accepts_paste: bool,
     }
 
     impl<'a> FakeKeyboard<'a> {
         fn new() -> Self {
-            Self { calls: Mutex::new(vec![]), pid: Mutex::new(Some(7)), hook: None }
+            Self { calls: Mutex::new(vec![]), pid: Mutex::new(Some(7)), hook: None, accepts_paste: true }
         }
         fn calls(&self) -> Vec<String> {
             self.calls.lock().unwrap().clone()
@@ -329,8 +394,15 @@ mod tests {
             Ok(())
         }
         fn paste(&self, text: &str) -> crate::error::AppResult<()> {
-            self.record(format!("PASTE:{text}"));
+            if self.accepts_paste {
+                self.record(format!("PASTE:{text}"));
+            } else {
+                self.record("PASTE_BLOCKED".into());
+            }
             Ok(())
+        }
+        fn paste_unsigned(&self) -> FieldSigned {
+            if self.accepts_paste { FieldSigned::Changed } else { FieldSigned::Same }
         }
         fn frontmost_pid(&self) -> Option<i32> {
             *self.pid.lock().unwrap()
@@ -458,10 +530,62 @@ mod tests {
     #[test]
     fn code_mode_pastes_once() {
         let kb = FakeKeyboard::new();
-        let abort = AtomicBool::new(false);
-        let out = insert(&kb, &ready(Mode::Code, "x\ny"), None, &abort, &mut Rhythm::instant()).unwrap();
+        let mut r = Rhythm::instant();
+        let out = insert(&kb, &ready(Mode::Code, "x\ny"), None, &AtomicBool::new(false), &mut r).unwrap();
         assert_eq!(out, Outcome::Done);
-        assert_eq!(kb.calls(), vec!["PASTE:x\ny"]);
+        assert_eq!(kb.calls(), vec!["PASTE:x\ny".to_string()]);
+    }
+
+    #[test]
+    fn a_blocked_paste_falls_back_to_typing_the_text() {
+        let mut kb = FakeKeyboard::new();
+        kb.accepts_paste = false;
+        let mut r = Rhythm::instant();
+        let abort = AtomicBool::new(false);
+        let out = insert(&kb, &ready(Mode::Code, "ab"), None, &abort, &mut r);
+        assert_eq!(out.unwrap(), Outcome::Done, "the answer must still land");
+        assert_eq!(kb.calls(), vec!["PASTE_BLOCKED", "a", "b"]);
+    }
+
+    #[test]
+    fn a_blocked_paste_of_text_mode_never_pastes_at_all() {
+        let mut kb = FakeKeyboard::new();
+        kb.accepts_paste = false;
+        let mut r = Rhythm::instant();
+        let abort = AtomicBool::new(false);
+        insert(&kb, &ready(Mode::Text, "hi"), None, &abort, &mut r).unwrap();
+        assert_eq!(kb.calls(), vec!["h", "i"]);
+    }
+
+    #[test]
+    fn a_switched_target_counts_as_landed_and_is_not_retyped() {
+        // The user submitted the form (or switched apps) while the ⌘V was in
+        // flight: typing the answer again would land it in the wrong window.
+        let mut kb = FakeKeyboard::new();
+        kb.accepts_paste = false;
+        kb.hook = Some((1, Box::new(|k: &FakeKeyboard| *k.pid.lock().unwrap() = Some(9))));
+        let mut r = Rhythm::instant();
+        let out = insert(&kb, &ready(Mode::Code, "ab"), Some(7), &AtomicBool::new(false), &mut r).unwrap();
+        assert_eq!(out, Outcome::Done);
+        assert_eq!(kb.calls(), vec!["PASTE_BLOCKED"]);
+    }
+
+    #[test]
+    fn a_vanished_target_after_a_landed_paste_types_nothing() {
+        let kb = FakeKeyboard::new();
+        kb.pid.lock().unwrap().replace(9);
+        let mut r = Rhythm::instant();
+        let out = insert(&kb, &ready(Mode::Code, "ab"), Some(7), &AtomicBool::new(false), &mut r).unwrap();
+        assert_eq!(out, Outcome::Aborted);
+        assert!(kb.calls().is_empty(), "{:?}", kb.calls());
+    }
+
+    #[test]
+    fn a_submitted_field_means_the_paste_landed() {
+        assert_eq!(after_paste(FieldSigned::Unknown, true), Landed);
+        assert_eq!(after_paste(FieldSigned::Unknown, false), Unclear);
+        assert_eq!(after_paste(FieldSigned::Changed, false), Landed);
+        assert_eq!(after_paste(FieldSigned::Same, false), Blocked);
     }
 
     #[test]

@@ -4,7 +4,7 @@
 //! live in `logic.rs` and this file stays thin; it is covered by the manual
 //! checklist in `docs/release-checklist.md`.
 
-use super::logic::{Focus, Keyboard};
+use super::logic::{FieldSigned, Focus, Keyboard};
 use crate::error::{AppError, AppResult};
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
@@ -34,6 +34,10 @@ const KEY_RETURN: u16 = 36;
 const KEY_V: u16 = 9;
 /// How long the target app gets to read the pasteboard before it is restored.
 const PASTE_SETTLE: Duration = Duration::from_millis(150);
+/// After a paste, how often and how long the field is re-read before calling
+/// it blocked (5 × 60 ms = 300 ms on top of `PASTE_SETTLE`).
+const PASTE_CHECKS: usize = 5;
+const PASTE_POLL: Duration = Duration::from_millis(60);
 const MAX_VALUE_CHARS: usize = 500;
 
 /// Whether CloakView may read the focused field and post keyboard events.
@@ -135,7 +139,29 @@ pub fn probe_focus() -> Focus {
     }
 }
 
-pub struct MacKeyboard;
+/// The focused field's current text, when Accessibility can read it.
+fn read_focused_value() -> Option<String> {
+    // SAFETY: returns a +1 AXUIElementRef (released by `AxValue`).
+    let system = AxValue(unsafe { AXUIElementCreateSystemWide() });
+    if system.0.is_null() {
+        return None;
+    }
+    let focused = AxValue::copy(system.0, "AXFocusedUIElement")?;
+    AxValue::copy(focused.0, "AXValue").and_then(|v| v.as_string())
+}
+
+/// The focused field's value when the type-at-cursor run started, so the
+/// paste can be told apart from a field that ignores it.
+pub struct MacKeyboard {
+    before: std::sync::Mutex<Option<String>>,
+}
+
+impl MacKeyboard {
+    /// `before` is the `AXValue` from the run's focus probe, when it had one.
+    pub fn new(before: Option<String>) -> Self {
+        Self { before: std::sync::Mutex::new(before) }
+    }
+}
 
 /// Posts one key press (down then up) with exactly `flags` held, so the
 /// modifiers still physically down from the shortcut never leak into it.
@@ -214,6 +240,27 @@ impl Keyboard for MacKeyboard {
         // Always put the user's clipboard back, also when the paste failed.
         restore(&pb, saved);
         result
+    }
+
+    /// Re-reads the focused field after the paste, a few times, because an
+    /// editor may take a moment to ignore it. Unchanged and still focused is
+    /// `Same`; anything the Accessibility API cannot read is `Unknown` — no
+    /// verdict, and `insert` never re-types on an unknown.
+    fn paste_unsigned(&self) -> FieldSigned {
+        let before = self.before.lock().unwrap().clone();
+        let Some(before) = before else {
+            return FieldSigned::Unknown;
+        };
+        let mut signed = FieldSigned::Unknown;
+        for _ in 0..PASTE_CHECKS {
+            std::thread::sleep(PASTE_POLL);
+            match read_focused_value() {
+                None => return FieldSigned::Unknown, // submitted or gone: landed
+                Some(now) if now != before => return FieldSigned::Changed,
+                Some(_) => signed = FieldSigned::Same,
+            }
+        }
+        signed
     }
 
     fn frontmost_pid(&self) -> Option<i32> {

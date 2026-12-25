@@ -117,6 +117,11 @@ async fn run_inner(app: &AppHandle, abort: &Arc<AtomicBool>) -> AppResult<()> {
         Focus::Inconclusive { pid, .. } => *pid,
         Focus::Secure | Focus::NotEditable => None,
     };
+    // What the field held before typing, so a dropped paste is detectable.
+    let before = match &focus {
+        Focus::Editable { value, .. } => Some(value.clone()),
+        _ => None,
+    };
     let image = join(tokio::task::spawn_blocking(crate::screen::capture).await)??;
     let raw = crate::answers::client::type_ready(
         &provider,
@@ -145,7 +150,7 @@ async fn run_inner(app: &AppHandle, abort: &Arc<AtomicBool>) -> AppResult<()> {
     }
     let a = abort.clone();
     let outcome = tokio::task::spawn_blocking(move || {
-        logic::insert(&mac::MacKeyboard, &ready, expected_pid, &a, &mut Rhythm::from_clock())
+        logic::insert(&mac::MacKeyboard::new(before), &ready, expected_pid, &a, &mut Rhythm::from_clock())
     })
     .await;
     if esc.is_ok() {
