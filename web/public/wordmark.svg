@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="97 425 1056 344">
 <title>CloakView — The meeting copilot that only you can see</title>
 <defs>
+<style>
+  /* The orange V and slogan remain anchored while the translucent letters fade. */
+  @keyframes cloak-reveal { 0%, 100% { opacity: 1; } 45% { opacity: .12; } 60% { opacity: .12; } }
+  @media (prefers-reduced-motion: no-preference) { .cloak-letters { animation: cloak-reveal 6s ease-in-out infinite; } }
+  @media (prefers-reduced-motion: reduce) { .cloak-letters { opacity: 1; } }
+</style>
 <linearGradient id="view" x1="0" y1="0" x2=".86" y2=".68">
 <stop stop-color="#ff7326"/><stop offset=".49" stop-color="#f68a49"/><stop offset=".8" stop-color="#e5c6ae" stop-opacity=".66"/><stop offset="1" stop-color="#cfc9c7" stop-opacity=".4"/>
 </linearGradient>
@@ -16,7 +22,7 @@
 <path d="M441 589C451 546 542 542 542 602V678H515V662C495 694 436 686 436 645C436 605 474 603 515 604C515 576 476 578 468 594ZM515 625C486 625 466 625 466 642C466 667 515 662 515 628Z"/>
 <path d="M552 513H581V603L619 560H658L609 612L667 678H627L590 632L581 642V678H552Z"/>
 </g>
-<g fill="url(#view)" fill-rule="evenodd">
+<g class="cloak-letters" fill="url(#view)" fill-rule="evenodd">
 <path d="M810 563H840V678H810ZM847 619C847 541 965 531 964 627H877C880 656 920 663 932 641L960 650C935 704 847 686 847 619ZM878 604H934C930 577 885 576 878 604ZM958 560H992L1014 627L1039 560H1064L1088 627L1111 560H1148L1101 678H1075L1051 607L1027 678H1000Z"/>
 <circle fill="#ff9254" cx="826" cy="535" r="17"/>
 </g>
