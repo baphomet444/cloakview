@@ -25,9 +25,9 @@ export function NavBar({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         <Link
           href={withLocale("/", locale)}
           className="shrink-0"
-          aria-label="CloakView — The meeting copilot that only you can see"
+          aria-label="CloakView — A meeting copilot only you can see"
         >
-          <Image src="/wordmark.svg" alt="CloakView — The meeting copilot that only you can see" className="cv-mark" width={258} height={84} unoptimized />
+          <Image src="/wordmark.svg" alt="CloakView — A meeting copilot only you can see" className="cv-mark" width={258} height={84} unoptimized />
         </Link>
 
         <div className="hidden items-center gap-6 text-sm text-muted lg:flex">

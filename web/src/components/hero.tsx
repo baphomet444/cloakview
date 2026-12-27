@@ -11,7 +11,7 @@ export function Hero({dict,locale,windows=false}:{dict:Dictionary["home"]["hero"
     <div className="cv-spread">
       <div className="cv-copy">
         <small>{windows?(es?"Próximamente en Windows":"Coming to Windows"):dict.kicker}</small>
-        <h1 className="cv-title">{es?<>El copiloto de<br/> reuniones <em>que solo tú ves.</em></>:<>The Meeting<br/>Copilot <em>Only<br/>You Can See.</em></>}</h1>
+        <h1 className="cv-title">{es?<>El copiloto de<br/> reuniones <em>que solo tú ves.</em></>:<>A Meeting<br/>Copilot <em>Only<br/>You Can See.</em></>}</h1>
         <p>{es?"Transcripciones y respuestas sugeridas en una ventana privada. Ningún bot se une a tu reunión.":"Get live transcripts and suggested replies in a private overlay. No bot joins your meeting."}</p>
         <div className="cv-actions">
           {windows ? <>

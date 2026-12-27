@@ -38,7 +38,7 @@ export function Footer({ dict, locale }: { dict: Dictionary; locale: Locale }) {
       <div className="mx-auto max-w-7xl px-6 pt-8 pb-24">
         {/* Fila 1: la promesa y el mapa del sitio. */}
         <div className="flex flex-col gap-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <div><Link href={withLocale("/",locale)}><Image src="/wordmark.svg" alt="CloakView — The meeting copilot that only you can see" width={250} height={81} className="cv-mark" unoptimized /></Link></div>
+          <div><Link href={withLocale("/",locale)}><Image src="/wordmark.svg" alt="CloakView — A meeting copilot only you can see" width={250} height={81} className="cv-mark" unoptimized /></Link></div>
           <nav aria-label={dict.footer.navLabel}>
             <ul className="flex flex-wrap gap-4">
               {links.map((link) => (

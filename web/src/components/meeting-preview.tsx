@@ -41,7 +41,7 @@ export function MeetingPreview({ locale, windows = false }: { locale: Locale; wi
     <div className="cv-device">
       <div className="cv-call"><small>{title}</small><div><span>AM</span><span>JL</span></div><small>Alex Morgan · Jamie Lee</small></div>
       <div className="cv-float" style={{clipPath: reveal ? "inset(0 "+reveal+"% 0 0)" : undefined, visibility: shared ? "hidden" : undefined}} key={index+"-"+replay} aria-hidden={shared} aria-live="polite">
-        <div><Image src="/wordmark.svg" alt="CloakView — The meeting copilot that only you can see" width={190} height={62} className="cv-demo-mark" unoptimized/><small>● &nbsp; Demo</small></div>
+        <div><Image src="/wordmark.svg" alt="CloakView — A meeting copilot only you can see" width={190} height={62} className="cv-demo-mark" unoptimized/><small>● &nbsp; Demo</small></div>
         <div className="cv-wave" aria-hidden="true">{Array.from({length:52},(_,i)=><i key={i} style={{height: (4+(i*17%21))+"px",animationDelay: (-i*.13)+"s"}}/>)}</div>
         <p>“{question}”</p>
         <strong>✦ &nbsp; {es ? "Respuesta sugerida" : "Suggested reply"}</strong>
