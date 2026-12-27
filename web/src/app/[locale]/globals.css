@@ -244,9 +244,10 @@ main .cv-title{font:500 clamp(60px,7.25vw,114px)/.98 var(--font-geist-sans),Aria
 .cv-glass{position:absolute;top:40%;left:52%;width:113%;aspect-ratio:1;transform:translate(-50%,-50%) rotateY(-20deg) rotateX(7deg) rotateZ(-7deg);display:grid;grid-template-columns:1fr 1fr;gap:3%;z-index:-1;pointer-events:none}
 .cv-glass i{background:linear-gradient(145deg,#ff884140,#ff681322 60%,#ff984447);border:1px solid #ffbe8d9c;box-shadow:inset 1px 1px 5px #ffe0c8b0,inset 0 0 45px #ff61153b,4px 5px #672501,6px 6px #ff8c4a75;border-radius:4px}
 .cv-glass i:after{content:"";display:block;height:100%;background:linear-gradient(140deg,transparent 45%,#ffcf9d32 46%,transparent 81%);border-radius:inherit}
-.mac-pane{display:block;transform:translate(-50%,-50%) rotate(-28deg)}
-.mac-pane i{position:absolute;inset:5% 21%;border-radius:50%;transform:rotate(25deg);background:linear-gradient(90deg,#ff6a1433,transparent 60%,#ff832f50);box-shadow:inset 0 0 22px #ff6e2640,0 0 40px #ff6a1426}
-.mac-pane i:nth-child(2){transform:rotate(49deg)}.mac-pane i:nth-child(3){transform:rotate(73deg)}.mac-pane i:last-child{transform:rotate(97deg)}
+.cv-glass.mac-pane{display:block;aspect-ratio:560/644;width:min(109%,590px);top:43%;left:51%;background:center / contain no-repeat url("/apple-glass.svg");transform:translate(-50%,-50%) perspective(1200px) rotateY(var(--yaw,-7deg));transition:transform .55s}
+.mac-pane i{display:none}
+.cv-stage:has(.mac-pane){padding-top:126px;padding-bottom:22px}
+.cv-stage:has(.mac-pane) .cv-device{width:min(84%,406px);translate:-7% 0}
 .cv-device{display:grid;width:min(100%,470px);transform:rotateY(var(--yaw,-9deg)) rotateX(var(--pitch,5deg)) rotateZ(2deg);transition:transform .35s; margin-bottom:14px}
 .cv-device>div{grid-area:1/1;border-radius:22px;min-width:0;padding:24px 26px;background:linear-gradient(135deg,#2e2621,#0e0e10 90%);border:1px solid #ffffff42;box-shadow:0 24px 54px #0008,0 0 0 5px #ffffff0d}
 .cv-float{z-index:1}
@@ -299,3 +300,18 @@ main .cv-title,:lang(es) .cv-title{font-size:clamp(44px,12vw,78px)}
 main .cv-title{overflow-wrap:normal}
 @media(min-width:961px){main>article>section:not(:has(table))>h2.font-display{max-width:18em}}
 @media(max-width:380px){.cv-views button{font-size:11px;padding:7px 5px}}
+
+@media(max-width:960px){
+.cv-glass.mac-pane{width:min(125%,510px);top:39%}
+.cv-stage:has(.mac-pane){padding-top:135px}
+.cv-stage:has(.mac-pane) .cv-device{translate:0 0;width:min(95%,405px)}
+}
+@media(max-width:500px){
+.cv-cover:has(.mac-pane) .cv-spread{gap:18px}
+.cv-glass.mac-pane{width:105%;top:0;transform:translateX(-50%)}
+.cv-stage:has(.mac-pane){padding-top:43vw}
+}
+main>div:not(.cv-stage):has(>h1),main>article:has(h1){position:relative;isolation:isolate}
+main>div:has(>h1)::before,main>article:has(h1)::before{content:"";position:absolute;inset:0 0 auto auto;width:50%;height:310px;z-index:-1;pointer-events:none;background:repeating-radial-gradient(ellipse 70% 130% at 120% 0%,transparent 0 9px,#ff87452a 10px,transparent 11px);mask-image:linear-gradient(215deg,#000,transparent 66%)}
+main :is(article,section,div)>h1.font-display:not(.cv-title)::after{content:"";display:block;width:54px;height:3px;background:var(--accent);margin-top:26px;border-radius:3px}
+main :is(article,section,div).text-center>h1::after{margin-inline:auto}

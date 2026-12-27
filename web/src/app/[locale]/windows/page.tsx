@@ -43,6 +43,7 @@ export default async function WindowsPage({ params }: { params: Params }) {
   const { locale } = await params;
   const doc = windowsDocs[locale];
   const url = `${siteConfig.url}${windowsPath(locale)}`;
+  const dict = await getDictionary(locale);
   const home = locale === "en" ? "/" : "/es";
 
   return (
