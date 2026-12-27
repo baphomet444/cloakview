@@ -1,3 +1,4 @@
+import { ProductTour } from "@/components/product-tour";
 import { Hero } from "@/components/hero";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -62,6 +63,7 @@ export default async function WindowsPage({ params }: { params: Params }) {
         dangerouslySetInnerHTML={{ __html: faqPageJsonLd([{ title: doc.h1, items: doc.faq }]) }}
       />
       <Hero locale={locale} dict={dict.home.hero} windows/>
+      <ProductTour locale={locale} windows />
       <article className="mx-auto max-w-5xl px-6 py-14">
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
           <ol className="flex flex-wrap items-center gap-2">
@@ -88,39 +90,23 @@ export default async function WindowsPage({ params }: { params: Params }) {
             para Windows. La transcripción en vivo es Gratis; lo Pro es Screen,
             la traducción en vivo, Notes, el micrófono propio, los diagramas,
             History con búsqueda y el soporte prioritario. */}
-        <section className="mt-14">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            {doc.plans.heading}
-          </h2>
-          <p className="mt-4 max-w-3xl leading-relaxed text-muted">{doc.plans.intro}</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-border p-6">
-              <h3 className="font-display text-xl font-semibold text-foreground">{doc.plans.free.name}</h3>
-              <p className="mt-1 text-lg font-medium text-foreground">{doc.plans.free.price}</p>
-              <ul className="mt-5 space-y-3">
-                {doc.plans.free.features.map((feature) => (
-                  <li key={feature} className="flex gap-2 leading-relaxed text-muted">
-                    <span aria-hidden="true" className="text-foreground">✓</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="relative rounded-2xl border-2 border-accent p-6">
-              <h3 className="font-display text-xl font-semibold text-foreground">{doc.plans.pro.name}</h3>
-              <p className="mt-1 text-lg font-medium text-foreground">{doc.plans.pro.price}</p>
-              <p className="mt-4 font-medium text-foreground">{doc.plans.pro.tagline}</p>
-              <ul className="mt-3 space-y-3">
-                {doc.plans.pro.features.map((feature) => (
-                  <li key={feature} className="flex gap-2 leading-relaxed text-muted">
-                    <span aria-hidden="true" className="text-accent">✓</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <section className="cv-plans cv-windows-plans mt-14">
+          <span className="cv-label">CloakView · Windows</span>
+          <h2>{doc.plans.heading}</h2>
+          <p>{doc.plans.intro}</p>
+          <div className="mt-8">
+            {(["free", "pro"] as const).map(tier => {
+              const plan = doc.plans[tier];
+              return <article key={tier}>
+                <h3>{plan.name}</h3>
+                <strong>{plan.price}</strong>
+                {tier === "pro" && <p>{doc.plans.pro.tagline}</p>}
+                <ul>{plan.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+                <a className={tier === "pro" ? "btn btn-primary" : "btn btn-secondary"} href="#windows-beta">{doc.form.button} ↗</a>
+              </article>;
+            })}
           </div>
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">{doc.plans.note}</p>
+          <p className="mt-6 max-w-3xl text-sm">{doc.plans.note}</p>
         </section>
 
         <section className="mt-14">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getDictionary } from "@/lib/get-dictionary";
 import type { Locale } from "@/site.config";
 import { absoluteUrl, ogImages, ogLocale } from "@/lib/seo";
+import { ProductTour } from "@/components/product-tour";
 import { Hero } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
 import { FeaturesGrid } from "@/components/features-grid";
@@ -44,6 +45,7 @@ export default async function HomePage({
   return (
     <>
       <Hero dict={dict.home.hero} locale={locale} />
+      <ProductTour locale={locale} />
       <HowItWorks dict={dict.home.how} />
       <FeaturesGrid dict={dict.home.features} />
       <div className="cv-photo"><Image src="/media/desk-hero-window.jpg" alt={dict.home.hero.heroImageAlt} width={1280} height={910} className="h-auto w-full"/></div>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/lib/get-dictionary";
 import type { Locale } from "@/site.config";
+import { LocaleLink } from "@/components/locale-link";
 import { MobileMenu } from "@/components/mobile-menu";
 
 function withLocale(path: string, locale: Locale) {
@@ -10,7 +11,6 @@ function withLocale(path: string, locale: Locale) {
 }
 
 export function NavBar({ dict, locale }: { dict: Dictionary; locale: Locale }) {
-  const otherLocale: Locale = locale === "en" ? "es" : "en";
   const links = [
     { href: "/", label: dict.nav.home },
     { href: "/windows", label: "Windows" },
@@ -40,12 +40,7 @@ export function NavBar({ dict, locale }: { dict: Dictionary; locale: Locale }) {
               {link.label}
             </Link>
           ))}
-          <Link
-            href={withLocale("/", otherLocale)}
-            className="inline-flex items-center tap-target rounded-[3px] border border-border px-2 py-1 text-xs uppercase hover:text-foreground transition-colors"
-          >
-            {otherLocale}
-          </Link>
+          <LocaleLink locale={locale} className="inline-flex items-center tap-target rounded-[3px] border border-border px-2 py-1 text-xs uppercase hover:text-foreground transition-colors" />
           <Link
             href={withLocale("/download", locale)}
             className="btn btn-primary btn-sm"
@@ -64,12 +59,7 @@ export function NavBar({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href={withLocale("/", otherLocale)}
-              className="tap-target inline-flex items-center rounded-[2px] px-2 text-xs uppercase hover:text-foreground"
-            >
-              {otherLocale}
-            </Link>
+            <LocaleLink locale={locale} className="tap-target inline-flex items-center rounded-[2px] px-2 text-xs uppercase hover:text-foreground" />
             <Link
               href={withLocale("/download", locale)}
               className="btn btn-primary btn-sm mt-1 justify-center"

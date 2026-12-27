@@ -40,13 +40,13 @@ export function MeetingPreview({ locale, windows = false }: { locale: Locale; wi
     <div aria-hidden="true" className={windows ? "cv-glass win-pane" : "cv-glass mac-pane"}><i/><i/><i/><i/></div>
     <div className="cv-device">
       <div className="cv-call"><small>{title}</small><div><span>AM</span><span>JL</span></div><small>Alex Morgan · Jamie Lee</small></div>
-      {!shared && <div className="cv-float" style={{clipPath: reveal ? "inset(0 "+reveal+"% 0 0)" : undefined}} key={index+"-"+replay} aria-live="polite">
+      <div className="cv-float" style={{clipPath: reveal ? "inset(0 "+reveal+"% 0 0)" : undefined, visibility: shared ? "hidden" : undefined}} key={index+"-"+replay} aria-hidden={shared} aria-live="polite">
         <div><Image src="/wordmark.svg" alt="CloakView" width={120} height={32} unoptimized/><small>● &nbsp; Demo</small></div>
         <div className="cv-wave" aria-hidden="true">{Array.from({length:52},(_,i)=><i key={i} style={{height: (4+(i*17%21))+"px",animationDelay: (-i*.13)+"s"}}/>)}</div>
         <p>“{question}”</p>
         <strong>✦ &nbsp; {es ? "Respuesta sugerida" : "Suggested reply"}</strong>
         <p className={replay ? "cv-type" : ""}>{answer}</p>
-      </div>}
+      </div>
     </div>
     <div className="cv-switch">
       <button type="button" onClick={()=>change(-1)} aria-label={es?"Anterior":"Previous"}>←</button>
