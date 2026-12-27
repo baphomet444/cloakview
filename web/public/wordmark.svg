@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="97 425 1056 282">
-<title>CloakView</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="97 425 1056 344">
+<title>CloakView — The meeting copilot that only you can see</title>
 <defs>
 <linearGradient id="view" x1="0" y1="0" x2=".86" y2=".68">
 <stop stop-color="#ff7326"/><stop offset=".49" stop-color="#f68a49"/><stop offset=".8" stop-color="#e5c6ae" stop-opacity=".66"/><stop offset="1" stop-color="#cfc9c7" stop-opacity=".4"/>
@@ -25,4 +25,10 @@
 <path fill="url(#veil)" d="M698 663Q733 631 761 609L811 518Q825 493 878 482L1059 444C1085 439 1098 459 1087 483L1050 576Q1045 597 1024 600Q758 617 698 663Z"/>
 <path fill="none" stroke="#ff7005" stroke-width="14" opacity=".16" filter="url(#blur)" d="M806 514Q828 485 1038 449"/>
 <path fill="url(#gleam)" d="M698 663Q748 606 1024 600Q764 621 698 663Z"/>
+<!-- The official brand lockup: the eye completes the phrase visually. -->
+<g aria-hidden="true">
+  <text x="145" y="749" textLength="882" lengthAdjust="spacingAndGlyphs" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="600">The meeting copilot that only you can</text>
+  <path d="M1042 735 Q1075 696 1108 735 Q1075 774 1042 735Z" fill="none" stroke="#ff6300" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="1075" cy="735" r="12" fill="#ff6300"/>
+</g>
 </svg>
