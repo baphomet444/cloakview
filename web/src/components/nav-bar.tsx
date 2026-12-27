@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/lib/get-dictionary";
 import type { Locale } from "@/site.config";
@@ -12,6 +13,7 @@ export function NavBar({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const otherLocale: Locale = locale === "en" ? "es" : "en";
   const links = [
     { href: "/", label: dict.nav.home },
+    { href: "/windows", label: "Windows" },
     { href: "/pricing", label: dict.nav.pricing },
     { href: "/vs", label: dict.nav.compare },
     { href: "/guide", label: dict.nav.docs },
@@ -22,22 +24,13 @@ export function NavBar({ dict, locale }: { dict: Dictionary; locale: Locale }) {
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
         <Link
           href={withLocale("/", locale)}
-          className="cloak-wordmark font-display text-xl font-extrabold tracking-[-0.03em] text-foreground"
+          className="shrink-0"
           aria-label="CloakView"
         >
-          {"CloakView".split("").map((letter, i) => (
-            <span
-              key={i}
-              aria-hidden="true"
-              className="cloak-letter inline-block"
-              style={{ animationDelay: `${i * 90}ms` }}
-            >
-              {letter}
-            </span>
-          ))}
+          <Image src="/wordmark.svg" alt="CloakView" className="cv-mark" width={182} height={49} unoptimized />
         </Link>
 
-        <div className="hidden items-center gap-6 text-sm text-muted sm:flex">
+        <div className="hidden items-center gap-6 text-sm text-muted lg:flex">
           {links.map((link) => (
             <Link
               key={link.href}

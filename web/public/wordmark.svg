@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="97 425 1056 282">
+<title>CloakView</title>
+<defs>
+<linearGradient id="view" x1="0" y1="0" x2=".86" y2=".68">
+<stop stop-color="#ff7326"/><stop offset=".49" stop-color="#f68a49"/><stop offset=".8" stop-color="#e5c6ae" stop-opacity=".66"/><stop offset="1" stop-color="#cfc9c7" stop-opacity=".4"/>
+</linearGradient>
+<linearGradient id="rim" x2=".23" y2="1"><stop stop-color="#ff6400"/><stop offset=".44" stop-color="#ff6300"/><stop offset=".85" stop-color="#ff782b" stop-opacity=".16"/><stop offset="1" stop-color="#ffe2bf" stop-opacity=".55"/></linearGradient>
+<linearGradient id="veil" x1=".45" y1=".16" x2=".5" y2=".8"><stop stop-color="#ff6500" stop-opacity=".16"/><stop offset=".48" stop-color="#ff6806" stop-opacity=".025"/><stop offset=".76" stop-color="#ffb589" stop-opacity=".04"/><stop offset="1" stop-color="#fff1dd" stop-opacity=".6"/></linearGradient>
+<linearGradient id="gleam"><stop stop-color="#ffbc8f"/><stop offset=".28" stop-color="#fff7ee"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="blur" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<g fill="#fff" fill-rule="evenodd">
+<path d="M273 562 237 568C219 525 138 533 138 597C138 657 212 672 238 621L273 625C247 719 103 698 103 597C103 498 236 471 273 562Z"/>
+<path d="M278 513H309V678H278Z"/>
+<path d="M374 557a61 62.5 0 1 0 .1 0ZM374 585a32 34 0 1 0 .1 0Z"/>
+<path d="M441 589C451 546 542 542 542 602V678H515V662C495 694 436 686 436 645C436 605 474 603 515 604C515 576 476 578 468 594ZM515 625C486 625 466 625 466 642C466 667 515 662 515 628Z"/>
+<path d="M552 513H581V603L619 560H658L609 612L667 678H627L590 632L581 642V678H552Z"/>
+</g>
+<g fill="url(#view)" fill-rule="evenodd">
+<path d="M810 563H840V678H810ZM847 619C847 541 965 531 964 627H877C880 656 920 663 932 641L960 650C935 704 847 686 847 619ZM878 604H934C930 577 885 576 878 604ZM958 560H992L1014 627L1039 560H1064L1088 627L1111 560H1148L1101 678H1075L1051 607L1027 678H1000Z"/>
+<circle fill="#ff9254" cx="826" cy="535" r="17"/>
+</g>
+<path fill="#ff6300" d="M625 513H660Q674 513 680 527L718 607L762 514Q774 484 810 476L878 464L881 482Q825 493 811 518L718 701Z"/>
+<path fill="url(#rim)" d="M799 479L1057 432C1089 426 1112 456 1097 485L1054 582Q1047 596 1024 600L1087 483C1098 459 1085 439 1059 444L878 482L803 498Z"/>
+<path fill="url(#veil)" d="M698 663Q733 631 761 609L811 518Q825 493 878 482L1059 444C1085 439 1098 459 1087 483L1050 576Q1045 597 1024 600Q758 617 698 663Z"/>
+<path fill="none" stroke="#ff7005" stroke-width="14" opacity=".16" filter="url(#blur)" d="M806 514Q828 485 1038 449"/>
+<path fill="url(#gleam)" d="M698 663Q748 606 1024 600Q764 621 698 663Z"/>
+</svg>

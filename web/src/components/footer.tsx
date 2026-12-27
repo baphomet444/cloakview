@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/lib/get-dictionary";
 import type { Locale } from "@/site.config";
@@ -37,7 +38,7 @@ export function Footer({ dict, locale }: { dict: Dictionary; locale: Locale }) {
       <div className="mx-auto max-w-7xl px-6 pt-8 pb-24">
         {/* Fila 1: la promesa y el mapa del sitio. */}
         <div className="flex flex-col gap-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>{dict.footer.tagline}</p>
+          <div><Link href={withLocale("/",locale)}><Image src="/wordmark.svg" alt="CloakView" width={156} height={42} className="cv-mark" unoptimized /></Link><p>{dict.footer.tagline}</p></div>
           <nav aria-label={dict.footer.navLabel}>
             <ul className="flex flex-wrap gap-4">
               {links.map((link) => (

@@ -1,3 +1,4 @@
+import { windowsDocs } from "@/content/windows";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDictionary } from "@/lib/get-dictionary";
@@ -45,8 +46,24 @@ export default async function PricingPage({
   return (
     <>
       <PricingHero dict={dict.pricing.hero} />
+      <section className="cv-plans">
+        <span className="cv-label">CloakView · macOS</span>
+        <h2>{locale==="es"?"Empieza gratis.":"Start free."} <em>{locale==="es"?"Un solo pago con Pro.":"Go Pro once."}</em></h2>
+        <div>
+          {(["free","pro"] as const).map(tier=>{
+            const plan=windowsDocs[locale].plans[tier];
+            return <article key={tier}>
+              <h3>{plan.name}</h3>
+              <strong>{tier==="free"?"$0":dict.pricing.roadmap.price}</strong>
+              <p>{tier==="free"?(locale==="es"?"Con tu propia clave de OpenAI":"With your own OpenAI key"):windowsDocs[locale].plans.pro.tagline}</p>
+              <ul>{plan.features.map(feature=><li key={feature}>{feature}</li>)}</ul>
+              {tier==="pro" && <a className="btn btn-primary" href="#pro">{dict.pricing.roadmap.buy} ↓</a>}
+            </article>
+          })}
+        </div>
+      </section>
       <CostEstimator dict={dict.pricing.estimator} />
-      <RoadmapNote dict={dict.pricing.roadmap} />
+      <div id="pro"><RoadmapNote dict={dict.pricing.roadmap} /></div>
       <section className="border-t border-border">
         <div className="mx-auto max-w-5xl px-6 py-20 text-center">
           <h2 className="font-display text-3xl font-bold tracking-tight text-foreground">

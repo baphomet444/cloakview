@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDictionary } from "@/lib/get-dictionary";
@@ -45,6 +46,7 @@ export default async function HomePage({
       <Hero dict={dict.home.hero} locale={locale} />
       <HowItWorks dict={dict.home.how} />
       <FeaturesGrid dict={dict.home.features} />
+      <div className="cv-photo"><Image src="/media/desk-hero-window.jpg" alt={dict.home.hero.heroImageAlt} width={1280} height={910} className="h-auto w-full"/></div>
       <CostsSection dict={dict.home.costs} />
       <Faq dict={dict.home.faq} />
       <DownloadCta dict={dict.home.download} />
