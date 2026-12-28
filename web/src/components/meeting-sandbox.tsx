@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useReducer, useId, useRef } from "react";
-import Image from "next/image";
+import { useEffect, useReducer, useId, useRef, useState } from "react";
 import type { Locale } from "@/site.config";
-import { initialSandbox, sandboxReducer, sandboxCopy, transcriptTiming } from "@/lib/sandbox-demo";
+import { initialSandbox, sandboxReducer, sandboxCopy, transcriptTiming, answerDelay, answerTiming } from "@/lib/sandbox-demo";
 import styles from "./meeting-sandbox.module.css";
 
 function Arrow() {
@@ -12,17 +11,36 @@ function Arrow() {
 
 export function MeetingSandbox({ locale, windows = false }: { locale: Locale; windows?: boolean }) {
   const [state, dispatch] = useReducer(sandboxReducer, initialSandbox);
-  const { phase, lines, shared, compared } = state;
+  const { phase, lines, shared, compared, answerChunks } = state;
+  const [opacity,setOpacity] = useState(90);
+  const [listenOpen,setListenOpen] = useState(true);
+  const [askOpen,setAskOpen] = useState(true);
+  const [extra,setExtra] = useState<number|null>(null);
+  const [hubOpen,setHubOpen] = useState(true);
+  const isActive = phase !== "idle";
+  function start() { setHubOpen(true);setListenOpen(true);setAskOpen(true);setExtra(null);dispatch({type:"start"}); }
+  function reset() { setHubOpen(true);setListenOpen(true);setAskOpen(true);setExtra(null);setOpacity(90);dispatch({type:"reset"}); }
   const copy = sandboxCopy[locale];
   const heading = useId();
   const sectionRef = useRef<HTMLElement>(null);
-  const step = phase === "idle" || phase === "listening" ? 0 : phase === "ready" ? 1 : 2;
-  const guide = phase === "idle" ? 0 : phase === "listening" ? 1 : phase === "ready" ? 2 : compared ? 4 : 3;
+  const step = phase === "idle" || phase === "listening" ? 0 : phase === "ready" || phase === "streaming" ? 1 : 2;
+  const guide = phase === "idle" ? 0 : phase === "listening" ? 1 : phase === "ready" || phase === "streaming" ? 2 : compared ? 4 : 3;
 
   useEffect(() => {
     if (phase !== "listening") return;
     const timers = transcriptTiming.map(delay => window.setTimeout(() => dispatch({ type: "tick" }), delay));
     return () => timers.forEach(timer => window.clearTimeout(timer));
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase !== "ready") return;
+    const timer = window.setTimeout(() => { setAskOpen(true);setHubOpen(true);dispatch({type:"answer"}); }, answerDelay);
+    return () => window.clearTimeout(timer);
+  }, [phase]);
+  useEffect(() => {
+    if (phase !== "streaming") return;
+    const timers = answerTiming.map(delay => window.setTimeout(()=>dispatch({type:"answerTick"}),delay));
+    return () => timers.forEach(timer=>window.clearTimeout(timer));
   }, [phase]);
 
   useEffect(() => {
@@ -62,40 +80,50 @@ export function MeetingSandbox({ locale, windows = false }: { locale: Locale; wi
           </div>
           <div className={styles.stage} data-shared={shared}>
             <div className={styles.meeting}>
-              <div className={styles.slide}>
-                <div className={styles.slideTop}><span>PRODUCT / 04</span><span>01 / 03</span></div>
-                <div className={styles.slideVisual} aria-hidden="true"><div><span>01</span><i/></div><div><span>02</span><i/></div><div><span>03</span><i/></div><strong>02<span>/03</span></strong></div>
-                <div className={styles.slideBody}>
-                  <span className={styles.slideMark} aria-hidden="true"><i/><i/><i/></span>
-                  <h3>{copy.slide}</h3>
-                  <p>{copy.slideSub}</p>
-                  <div className={styles.taskList}>{copy.tasks.map((task,i) => <div key={task}><span><i data-tone={i}/>{task}</span><small>{copy.statuses[i]}</small></div>)}</div>
-                </div>
+              <div className={styles.callGrid} aria-label={locale === "es" ? "Participantes ficticios" : "Fictional participants"}>
+                {["Alex Morgan",copy.candidate].map((name,i)=><div key={name} className={styles.callTile} data-person={i} data-speaking={phase!=="idle" && (lines === 2 ? i===1 : i===0)}><div className={styles.callPortrait} aria-hidden="true"/><div className={styles.callName}><i/>{i===0?name+" · "+copy.interviewer:name}</div></div>)}
               </div>
-              <div className={styles.people} aria-label={locale === "es" ? "Participantes ficticios" : "Fictional participants"}>
-                {["Alex Morgan", "Jamie Lee"].map((name,i) => <div className={styles.person} key={name} data-speaking={!shared && lines > 0 && lines < 3 && (lines-1) === i}><div aria-hidden="true" className={styles.avatar} data-avatar={i}>{i === 0 ? "AM" : "JL"}</div><span>{name}</span><small>{copy.recording}</small></div>)}
+              <div className={styles.callControls} aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6"/></svg></span><span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M9 11l3-3 3 3m-3-3v6"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3 14v-2c0-3 18-3 18 0v2l-5 1-1-3H9l-1 3z"/></svg></span></div>
+            </div>
+            {!shared && hubOpen ? <div className={styles.nativeOverlay} aria-label={copy.privateOverlay} style={{opacity:opacity/100}}>
+              <div className={styles.nativeHub}>
+                {copy.toolbar.map((label,i)=><button type="button" key={label} aria-pressed={i===0?isActive:undefined} onClick={()=>{if(i===0){if(!isActive)start();else reset();}else if(i===1)setAskOpen(true);else setExtra(i);}}>{label}</button>)}
+                <input type="range" min="35" max="100" value={opacity} onChange={e=>setOpacity(Number(e.target.value))} aria-label={copy.opacity}/>
+                <button type="button" onClick={()=>setHubOpen(false)}>{copy.close}</button>
               </div>
-            </div>
-            <div className={styles.overlaySlot}>
-              {!shared ? <div className={styles.overlay}>
-                <div className={styles.overlayTop}><Image src="/wordmark.svg" alt="CloakView" width={150} height={49} unoptimized/><span><i aria-hidden="true"/>{copy.privateOverlay}</span></div>
-                <div className={styles.overlayTabs}><span data-active={phase !== "answered"}>◉ &nbsp; Listen</span><span data-active={phase === "answered"}>✦ &nbsp; Ask</span></div>
-                <div className={styles.transcript} role="log" aria-live="polite" aria-label={locale === "es" ? "Transcripción ficticia" : "Fictional transcript"}>
-                  {lines === 0 ? <p className={styles.empty}>{phase === "idle" ? copy.waiting : copy.listening}</p> : copy.transcript.slice(0, lines).map((line,i) => <div key={line.time} className={styles.line} data-question={i === 2}><div><strong>{line.name}</strong><small>{line.time}</small></div><p>{line.text}</p></div>)}
-                </div>
-                {phase === "answered" ? <div className={styles.answer} role="status"><strong>✦ &nbsp;{copy.answerTitle}</strong><p>{copy.answer}</p></div> : <div className={styles.wave} data-active={phase==="listening"} aria-hidden="true">{Array.from({length:32},(_,i)=><i key={i} style={{height:`${5+(i*17%22)}px`,animationDelay:`${-i*.09}s`}} />)}</div>}
-                <div className={styles.overlayFoot}><span>● &nbsp; DEMO</span><span>{phase === "ready" ? copy.ready : phase === "listening" ? copy.listening : copy.privateOverlay}</span></div>
-              </div> : <div className={styles.sharedNotice} role="status"><span aria-hidden="true">◉</span>{copy.noOverlay}</div>}
-            </div>
+              <div className={styles.nativeWindows}>
+                {listenOpen && <article className={styles.nativeWindow}>
+                  <div className={styles.nativeBar}><strong>{copy.titleTranscript}</strong><button type="button" onClick={()=>setListenOpen(false)}>{copy.close}</button></div>
+                  <div className={styles.nativeBody} role="log" aria-live="polite" aria-label={copy.titleTranscript}>
+                    {lines===0 ? <p className={styles.nativeEmpty}>{phase==="idle"?copy.waiting:copy.listening}</p>:copy.transcript.slice(0,lines).map((line,i)=><p className={styles.nativeLine} data-mine={i===1} key={line.time}><strong>{line.name}:</strong> {line.text}</p>)}
+                  </div>
+                </article>}
+                {askOpen && <article className={styles.nativeWindow}>
+                  <div className={styles.nativeBar}><strong>{copy.toolbar[1]}</strong><button type="button" onClick={()=>setAskOpen(false)}>{copy.close}</button></div>
+                  <div className={styles.nativeBody} aria-live="polite">
+                    {phase==="idle"||phase==="listening"? <p className={styles.nativeEmpty}>{copy.askEmpty}</p>:<>
+                      <div className={styles.nativeBlock}><span>{copy.heard}</span><p>{copy.transcript[2].text}</p></div>
+                      <div className={styles.nativeBlock}><span>{copy.answerTitle}</span><p data-suggestion="true">{answerChunks===0?copy.thinking:copy.answer.slice(0,answerChunks).join("")}</p></div>
+                    </>}
+                  </div>
+                  <div className={styles.nativeFooter} title={copy.optional}><input placeholder={copy.askPlaceholder} aria-label={copy.askPlaceholder} disabled/><button type="button" disabled>{copy.send}</button></div>
+                </article>}
+                {extra!==null && <article className={styles.nativeWindow+ " "+styles.extraWindow}>
+                  <div className={styles.nativeBar}><strong>{copy.toolbar[extra]}</strong><button type="button" onClick={()=>setExtra(null)}>{copy.close}</button></div>
+                  <div className={styles.nativeBody}>
+                    <div className={styles.nativeBlock}><span>{copy.panels[extra-2]}</span>{extra===2?<p>{copy.screen}</p>:extra===3?<><p className={styles.fakeField}>{copy.noteTitle}</p><p className={styles.fakeField}>{copy.noteText}</p></>:extra===4?<p>{copy.history}</p>:<><p>OpenAI</p><span>{copy.settings}</span><div className={styles.fakeRange}/></>}</div>
+                  </div>
+                </article>}
+              </div>
+            </div>:!shared ? <button className={styles.restore} onClick={()=>setHubOpen(true)}>CloakView ↗</button>:null}
           </div>
           <div className={styles.bottom}>
             <div className={styles.guide}><p role="status"><span>{compared ? copy.complete : `${step+1} / 3`}</span>{copy.guide[guide]}</p></div>
             <div className={styles.controls}>
-              {phase === "idle" ? <button className={styles.primary} onClick={() => dispatch({type:"start"})}>▷ &nbsp;{copy.start}</button> :
-                phase === "listening" ? <button className={styles.primary} aria-disabled="true">{copy.listening}</button> :
-                phase === "ready" ? <button className={styles.primary} onClick={() => dispatch({type:"ask"})}>✦ &nbsp;{copy.ask}</button> :
+              {phase === "idle" ? <button className={styles.primary} onClick={start}>▷ &nbsp;{copy.start}</button> :
+                phase === "listening" || phase === "ready" || phase === "streaming" ? <button className={styles.primary} aria-disabled="true">{phase==="listening"?copy.listening:copy.ready}</button> :
                 <button className={styles.primary} onClick={() => dispatch({type:shared?"private":"share"})}>{shared ? copy.back : copy.compare} <Arrow /></button>}
-              {phase !== "idle" && <button className={styles.secondary} onClick={() => dispatch({type:"reset"})}>↻ &nbsp;{copy.again}</button>}
+              {phase !== "idle" && <button className={styles.secondary} onClick={reset}>↻ &nbsp;{copy.again}</button>}
             </div>
           </div>
         </div>

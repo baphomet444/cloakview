@@ -74,3 +74,43 @@
 .primary[aria-disabled=true]{background:#34251b;color:#f6b18a;cursor:default}
 .primary[aria-disabled=true]:hover{background:#34251b}
 .platformLink{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px}
+/* Native desktop chrome: derived from src/styles.css .hub / .win (not the marketing mock card).
+   The browser simulation reproduces the actual independently floating windows. */
+.stage{display:block;min-height:0;padding:16px;background:#111214}
+.meeting{position:relative;display:block;width:100%;min-height:0}
+.callGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:6px;background:#131419;border-radius:11px;overflow:hidden}
+.callTile{position:relative;border-radius:8px;min-height:338px;overflow:hidden;border:2px solid #27282b;background:#30383e}
+.callTile[data-speaking=true]{border-color:#81c995}
+.callPortrait{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#594b40,#252723 70%)}
+.callTile[data-person="1"] .callPortrait{background:radial-gradient(ellipse at 50% 40%,#8e8277,#353b45 70%)}
+.callName{position:absolute;bottom:10px;left:10px;background:#000b;color:#f5f5f5;border-radius:4px;padding:5px 9px;font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;display:flex;gap:6px;align-items:center}
+.callName i{width:6px;height:6px;border-radius:50%;background:#86efac}
+.callControls{display:flex;justify-content:center;gap:9px;padding:13px 0 2px}
+.callControls span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#292a2e;color:#ddd;font-size:16px}.callControls span:last-child{background:#d93434;color:#fff}
+.nativeOverlay{position:absolute;inset:20px 35px 47px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none;min-width:0;font:400 12px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif;color:#f4f4f5}
+.nativeHub{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:4px;width:min(100%,690px);padding:7px 9px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(24,24,27,.94);box-shadow:0 3px 9px #0008,0 0 14px #ff6b1a40}
+.nativeHub button{flex:1 1 auto;min-width:0;min-height:34px;padding:0 7px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(255,255,255,.07);color:inherit;font:500 12px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif;white-space:normal;cursor:pointer}
+.nativeHub button:hover,.nativeBar button:hover{background:rgba(255,255,255,.14)}
+.nativeHub button[aria-pressed=true]{background:#dc2626;border-color:#ef4444;box-shadow:0 0 10px #ef444477}
+.nativeHub input{flex:0 1 70px;min-width:38px;accent-color:#e6e6e7;cursor:pointer}
+.nativeWindows{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(100%,770px)}
+.nativeWindow{pointer-events:auto;display:flex;flex-direction:column;border:1px solid rgba(255,107,26,.75);border-radius:14px;background:rgba(24,24,27,.94);box-shadow:0 8px 26px #0009,0 0 10px #ff6b1a21;overflow:hidden;min-width:0;min-height:220px;max-width:100%}
+.nativeBar{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;padding:0 8px 0 14px;border-bottom:1px solid #ffffff1f}
+.nativeBar strong{font:600 13px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif}.nativeBar strong:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff6b1a;margin-right:8px;vertical-align:1px}
+.nativeBar button{border:0;background:transparent;color:#d3d3db;font-size:12px;padding:6px 9px;border-radius:9px;cursor:pointer}
+.nativeBody{flex:1;padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.nativeEmpty{margin:24px 0;color:#b1b1bb;text-align:center}
+.nativeLine{color:#f4f4f5;font-size:12px;line-height:1.5}.nativeLine strong{color:#ffb18a}.nativeLine[data-mine=true]{color:#b3b3b9}.nativeLine[data-mine=true] strong{color:#a1a1aa}
+.nativeBlock{display:flex;flex-direction:column;gap:4px;font-size:13px}.nativeBlock>span{font-size:11px;color:#bdbdc4;font-weight:600;letter-spacing:.02em}.nativeBlock p{margin:0;line-height:1.45}
+.nativeFooter{display:flex;gap:6px;padding:10px 12px;border-top:1px solid #ffffff1f}.nativeFooter input{flex:1;min-width:0;height:30px;padding:0 10px;border:1px solid #ffffff29;border-radius:9px;background:#ffffff12;color:#e4e4e7;font:inherit}.nativeFooter button{height:30px;flex:none;padding:0 12px;border:1px solid #ff6b1a;border-radius:9px;background:#ff6b1a;color:#1a0a00;font:500 12px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif;opacity:.7}
+.extraWindow{position:absolute;z-index:3;right:0;top:55px;width:min(350px,86%);min-height:180px;box-shadow:0 12px 35px #000b}
+.fakeField{border:1px solid #ffffff29;border-radius:9px;padding:7px;background:#ffffff12}
+.fakeRange{height:5px;background:linear-gradient(90deg,#ff6b1a 55%,#4f4f56 55%);border-radius:6px;margin-top:8px}
+.restore{position:absolute;top:24px;left:50%;translate:-50% 0;padding:8px 16px;background:#18181b;border:1px solid #ff6b1a;border-radius:10px;color:#fff;cursor:pointer}
+@media(max-width:850px){.stage{padding:9px}.nativeOverlay{position:relative;inset:auto;gap:9px;padding-top:10px}.callTile{min-height:180px}.nativeHub{width:100%;flex-wrap:wrap;gap:5px}.nativeHub button{flex:1 1 20%;min-height:34px}.nativeHub input{flex:1 1 24%}.nativeWindows{width:100%;gap:9px}.nativeWindow{min-height:170px}.nativeBody{padding:9px 10px}.extraWindow{top:25px}}
+@media(max-width:550px){.callTile{min-height:140px}.callName{font-size:10px;left:4px;bottom:4px;padding:3px}.nativeWindows{grid-template-columns:1fr}.nativeHub button{font-size:11px;min-height:36px;padding:0 6px}.nativeHub input{min-width:45px}.nativeWindow{min-height:144px}.nativeBar{min-height:36px}.nativeEmpty{margin:12px 0}.extraWindow{position:relative;top:auto;right:auto;width:100%}.nativeFooter{padding:8px}.steps li{white-space:normal}.steps{gap:5px}.steps span{flex:none}}
+.callTile .callPortrait,.callTile[data-person="1"] .callPortrait{background-image:url("/media/sandbox-interview.webp");background-size:200% auto;background-repeat:no-repeat;background-position:left 27%;filter:brightness(.84) saturate(.82)}
+.callTile[data-person="1"] .callPortrait{background-position:right 27%}
+@media(max-width:500px){.callTile .callPortrait,.callTile[data-person="1"] .callPortrait{background-size:auto 100%;background-position:left center}.callTile[data-person="1"] .callPortrait{background-position:right center}}
+.callControls svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nativeHub{border-color:rgba(255,107,26,.62)}
