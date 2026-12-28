@@ -69,3 +69,8 @@
 .slideVisual strong span{font-size:.46em;color:#b3a39a;letter-spacing:-.05em}
 @media(min-width:851px){.sharedNotice{display:none}}
 @media(max-width:850px){.slideVisual{display:none}}
+
+.arrow{display:inline-block;vertical-align:-2px;flex:none;margin-left:3px}
+.primary[aria-disabled=true]{background:#34251b;color:#f6b18a;cursor:default}
+.primary[aria-disabled=true]:hover{background:#34251b}
+.platformLink{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px}

@@ -356,3 +356,7 @@ main :is(article,section,div).text-center>h1::after{margin-inline:auto}
 
 .cv-demo-mark{max-width:75%;height:auto}
 @media(max-width:380px){.cv-mark{width:180px}body>footer .cv-mark{width:min(250px,100%)}}
+
+/* Keep the help launcher from covering the sandbox controls while it is in view.
+   An already-open help conversation remains available. */
+body:has(#sandbox[data-in-view="true"]) [data-cloakview-assistant-launcher][aria-expanded="false"] { visibility: hidden; }

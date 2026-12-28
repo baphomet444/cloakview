@@ -1,16 +1,21 @@
 "use client";
 
-import { useEffect, useReducer, useId } from "react";
+import { useEffect, useReducer, useId, useRef } from "react";
 import Image from "next/image";
 import type { Locale } from "@/site.config";
 import { initialSandbox, sandboxReducer, sandboxCopy, transcriptTiming } from "@/lib/sandbox-demo";
 import styles from "./meeting-sandbox.module.css";
+
+function Arrow() {
+  return <svg className={styles.arrow} width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+}
 
 export function MeetingSandbox({ locale, windows = false }: { locale: Locale; windows?: boolean }) {
   const [state, dispatch] = useReducer(sandboxReducer, initialSandbox);
   const { phase, lines, shared, compared } = state;
   const copy = sandboxCopy[locale];
   const heading = useId();
+  const sectionRef = useRef<HTMLElement>(null);
   const step = phase === "idle" || phase === "listening" ? 0 : phase === "ready" ? 1 : 2;
   const guide = phase === "idle" ? 0 : phase === "listening" ? 1 : phase === "ready" ? 2 : compared ? 4 : 3;
 
@@ -20,8 +25,18 @@ export function MeetingSandbox({ locale, windows = false }: { locale: Locale; wi
     return () => timers.forEach(timer => window.clearTimeout(timer));
   }, [phase]);
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      section.dataset.inView = String(entry.isIntersecting);
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="sandbox" className={styles.section} aria-labelledby={heading}>
+    <section ref={sectionRef} id="sandbox" className={styles.section} aria-labelledby={heading}>
       <div className={styles.inner}>
         <header className={styles.heading}>
           <div>
@@ -77,14 +92,14 @@ export function MeetingSandbox({ locale, windows = false }: { locale: Locale; wi
             <div className={styles.guide}><p role="status"><span>{compared ? copy.complete : `${step+1} / 3`}</span>{copy.guide[guide]}</p></div>
             <div className={styles.controls}>
               {phase === "idle" ? <button className={styles.primary} onClick={() => dispatch({type:"start"})}>▷ &nbsp;{copy.start}</button> :
-                phase === "listening" ? <button className={styles.primary} disabled>{copy.listening}</button> :
+                phase === "listening" ? <button className={styles.primary} aria-disabled="true">{copy.listening}</button> :
                 phase === "ready" ? <button className={styles.primary} onClick={() => dispatch({type:"ask"})}>✦ &nbsp;{copy.ask}</button> :
-                <button className={styles.primary} onClick={() => dispatch({type:shared?"private":"share"})}>{shared ? copy.back : copy.compare} &nbsp;↗</button>}
+                <button className={styles.primary} onClick={() => dispatch({type:shared?"private":"share"})}>{shared ? copy.back : copy.compare} <Arrow /></button>}
               {phase !== "idle" && <button className={styles.secondary} onClick={() => dispatch({type:"reset"})}>↻ &nbsp;{copy.again}</button>}
             </div>
           </div>
         </div>
-        <div className={styles.finePrint}><p>{copy.disclosure}</p><a className={styles.platformLink} href={windows ? "#windows-beta" : locale === "es" ? "/es/download" : "/download"}>{windows ? copy.windows : copy.mac} &nbsp;↗</a></div>
+        <div className={styles.finePrint}><p>{copy.disclosure}</p><a className={styles.platformLink} href={windows ? "#windows-beta" : locale === "es" ? "/es/download" : "/download"}>{windows ? copy.windows : copy.mac} <Arrow /></a></div>
       </div>
     </section>
   );
