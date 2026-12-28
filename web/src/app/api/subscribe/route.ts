@@ -8,8 +8,10 @@
  * claro: el formulario lo muestra y el resto del sitio sigue funcionando.
  * El build nunca depende de esta variable.
  *
- * Sin imports a propósito: `tests/subscribe.test.ts` importa este módulo con node:test.
+ * Uses only a built-in Node module; tests import this route directly.
  */
+
+import { isIP } from "node:net";
 
 const DESTINATION_ENV = "NEWSLETTER_ENDPOINT";
 const KEY_ENV = "NEWSLETTER_API_KEY";
@@ -36,6 +38,24 @@ function allow(ip: string): boolean {
   }
   entry.count += 1;
   return entry.count <= MAX_PER_WINDOW;
+}
+
+// Buttondown asks integrators to pass the visitor IP, not the server's IP,
+// so its firewall can evaluate a genuine request. Never accept an IP from the
+// request body, invent one, or bypass the firewall. Only the documented Vercel
+// proxy header is used, and only with Buttondown's HTTPS subscriber API.
+function buttondownVisitorIp(endpoint: string, request: Request): string | undefined {
+  if (process.env.VERCEL !== "1") return undefined;
+  try {
+    const url = new URL(endpoint);
+    if (url.protocol !== "https:" || url.port || url.username || url.password ||
+        !["api.buttondown.email", "api.buttondown.com"].includes(url.hostname) ||
+        !["/v1/subscribers", "/v1/subscribers/"].includes(url.pathname)) return undefined;
+    const ip = request.headers.get("x-vercel-forwarded-for")?.trim();
+    return ip && isIP(ip) !== 0 ? ip : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function json(body: unknown, status: number): Response {
@@ -82,6 +102,9 @@ export async function POST(request: Request): Promise<Response> {
   const meta = process.env[META_ENV]?.trim();
   const payload: Record<string, unknown> = meta ? { [field]: email, [meta]: extras } : { [field]: email, ...extras };
 
+  const visitorIp = buttondownVisitorIp(endpoint, request);
+  if (visitorIp) payload.ip_address = visitorIp;
+
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     Accept: "application/json",
@@ -99,6 +122,7 @@ export async function POST(request: Request): Promise<Response> {
       method: "POST",
       headers,
       body: JSON.stringify(payload),
+      ...(visitorIp ? { redirect: "error" as const } : {}),
       signal: AbortSignal.timeout(8000),
     });
   } catch {

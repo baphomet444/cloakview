@@ -209,3 +209,41 @@ test("provider errors log only the allowlisted code, never provider detail or PI
     clearEnv();
   }
 });
+
+test("Buttondown receives only Vercel's valid visitor IP, never client-supplied IP or generic-provider data", async () => {
+  clearEnv();
+  const originalVercel = process.env.VERCEL;
+  process.env.VERCEL = "1";
+  process.env.NEWSLETTER_EMAIL_FIELD = "email_address";
+  process.env.NEWSLETTER_METADATA_FIELD = "metadata";
+  const cases = [
+    { endpoint: "https://api.buttondown.email/v1/subscribers", forwarded: "203.0.113.80", expected: "203.0.113.80" },
+    { endpoint: "https://api.buttondown.com/v1/subscribers", forwarded: "2001:db8::1", expected: "2001:db8::1" },
+    { endpoint: "https://api.buttondown.email.invalid/v1/subscribers", forwarded: "203.0.113.80" },
+    { endpoint: "https://api.buttondown.email/v1/subscribers", forwarded: "not-an-ip" },
+    { endpoint: "https://api.buttondown.email/v1/subscribers", forwarded: "203.0.113.80, 198.51.100.1" },
+    { endpoint: "https://api.buttondown.email/v1/subscribers", forwarded: "" },
+  ];
+  try {
+    for (const [i, c] of cases.entries()) {
+      process.env.NEWSLETTER_ENDPOINT = c.endpoint;
+      const spy = stubFetch(Response.json({ok:true}, {status:201}));
+      try {
+        const req = new Request("https://getcloakview.com/api/subscribe", {
+          method: "POST",
+          headers: {"content-type":"application/json","x-forwarded-for":`203.0.113.${100+i}`, "x-vercel-forwarded-for":c.forwarded},
+          body: JSON.stringify({email:"sample@example.com", list:"windows", ip_address:"198.51.100.45"}),
+        });
+        assert.equal((await POST(req)).status, 200);
+        const payload = JSON.parse(String(spy.calls[0].init.body));
+        assert.equal(payload.ip_address, c.expected);
+        assert.equal(payload.metadata.list, "windows-waitlist");
+        assert.equal(spy.calls[0].init.redirect, c.expected ? "error" : undefined);
+      } finally { spy.restore(); }
+    }
+  } finally {
+    if (originalVercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = originalVercel;
+    clearEnv();
+  }
+});
