@@ -20,7 +20,7 @@ export function LegalLayout({
   const isPlaceholder = siteConfig.LEGAL_ENTITY.startsWith('PLACEHOLDER');
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
         {/* Header */}
         <header className="mb-12">
@@ -56,24 +56,24 @@ export function LegalLayout({
         {/* Cross-links */}
         <nav className="mt-12 pt-8 border-t border-border">
           <div className="text-sm text-muted space-y-3">
-            <p className="font-semibold text-muted">Related policies:</p>
+            <p className="font-semibold text-muted">{locale === "es" ? "Políticas relacionadas:" : "Related policies:"}</p>
             <div className="flex flex-wrap gap-6">
               {locale === 'en' ? (
                 <>
                   <Link
-                    href="/en/privacy"
+                    href="/privacy"
                     className="text-blue-400 hover:text-blue-300 transition"
                   >
                     Privacy Policy
                   </Link>
                   <Link
-                    href="/en/terms"
+                    href="/terms"
                     className="text-blue-400 hover:text-blue-300 transition"
                   >
                     Terms of Service
                   </Link>
                   <Link
-                    href="/en/cookies"
+                    href="/cookies"
                     className="text-blue-400 hover:text-blue-300 transition"
                   >
                     Cookies Policy
@@ -105,6 +105,6 @@ export function LegalLayout({
           </div>
         </nav>
       </article>
-    </main>
+    </div>
   );
 }

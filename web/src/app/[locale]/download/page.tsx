@@ -1,3 +1,4 @@
+import { softwareApplicationJsonLd } from "@/lib/schema-generator";
 import type { Metadata } from "next";
 import { Artifacts } from "@/components/download/artifacts";
 import { MediaFigure } from "@/components/media-figure";
@@ -33,6 +34,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
   const dict = await getDictionary(locale);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: softwareApplicationJsonLd(locale) }} />
       <section className="mx-auto max-w-5xl px-6 py-20">
         <p className="inline-block rounded-full border border-border px-3 py-1 text-xs font-medium uppercase tracking-wide text-muted">{dict.download.badge}</p>
         <h1 className="font-display mt-6 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{dict.download.heading}</h1>

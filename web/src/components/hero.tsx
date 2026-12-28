@@ -12,7 +12,7 @@ export function Hero({dict,locale,windows=false}:{dict:Dictionary["home"]["hero"
       <div className="cv-copy">
         <small>{windows?(es?"Próximamente en Windows":"Coming to Windows"):dict.kicker}</small>
         <h1 className="cv-title">{es?<>El copiloto de<br/> reuniones <em>que solo tú ves.</em></>:<>A Meeting<br/>Copilot <em>Only<br/>You Can See.</em></>}</h1>
-        <p>{es?"Transcripciones y respuestas sugeridas en una ventana privada. Ningún bot se une a tu reunión.":"Get live transcripts and suggested replies in a private overlay. No bot joins your meeting."}</p>
+        <p>{windows ? (es ? "CloakView para Windows está en desarrollo: transcripciones en vivo y respuestas sugeridas en una ventana privada." : "CloakView for Windows is in development: live transcription and suggested replies in a private overlay.") : (es ? "Copiloto privado de IA para reuniones en macOS. Transcripciones en vivo y respuestas sugeridas, sin bots en tu reunión." : "A private AI meeting copilot for macOS. Live transcription and suggested replies without a bot joining your meeting.")}</p>
         <div className="cv-actions">
           {windows ? <>
             <a className="btn btn-primary" href="#windows-beta">{es?"Unirme a la lista de espera":"Join the Windows waitlist"} →</a>

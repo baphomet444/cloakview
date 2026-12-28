@@ -1,3 +1,4 @@
+import { softwareApplicationJsonLd } from "@/lib/schema-generator";
 import { windowsDocs } from "@/content/windows";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -45,6 +46,7 @@ export default async function PricingPage({
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: softwareApplicationJsonLd(locale) }} />
       <PricingHero dict={dict.pricing.hero} />
       <section className="cv-plans">
         <span className="cv-label">CloakView · macOS</span>

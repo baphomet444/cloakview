@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { siteConfig, type Locale } from "@/site.config";
 import { getDictionary } from "@/lib/get-dictionary";
-import { softwareApplicationJsonLd, organizationJsonLd } from "@/lib/schema-generator";
+import { organizationJsonLd } from "@/lib/schema-generator";
 import { absoluteUrl, ogImages, ogLocale, twitterCard } from "@/lib/seo";
 import { NavBar } from "@/components/nav-bar";
 import { Footer } from "@/components/footer";
@@ -103,10 +103,6 @@ export default async function LocaleLayout({
     >
       <head>
         {/* A plain tag, not next/script: it must be in the server HTML for crawlers. */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: softwareApplicationJsonLd(locale) }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: organizationJsonLd(locale) }}

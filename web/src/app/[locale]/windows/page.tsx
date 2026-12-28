@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { meta } = await getDictionary(locale);
   const path = windowsPath(locale);
   return {
-    title: doc.title,
+    title: { absolute: doc.title },
     description: doc.description,
     alternates: {
       canonical: path,
@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       description: doc.description,
       url: `${siteConfig.url}${path}`,
       locale: ogLocale(locale),
+      siteName: meta.siteName,
       alternateLocale: [ogLocale(locale === "en" ? "es" : "en")],
       images: ogImages(locale, meta.ogAlt),
     },
@@ -76,6 +77,11 @@ export default async function WindowsPage({ params }: { params: Params }) {
             <li aria-current="page" className="text-foreground">Windows</li>
           </ol>
         </nav>
+
+        <section>
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">{doc.h1}</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-muted">{doc.standfirst}</p>
+        </section>
 
         {doc.sections.map((section) => (
           <section key={section.title} className="mt-14">

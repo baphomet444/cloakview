@@ -44,9 +44,9 @@ export type WindowsDoc = {
 };
 
 const en: WindowsDoc = {
-  title: "CloakView for Windows — private AI meeting copilot, coming soon",
+  title: "CloakView for Windows | AI Meeting Copilot Beta",
   description:
-    "CloakView for Windows is in development: a private AI meeting copilot where no bot joins and only you see the overlay. Join the waitlist for the beta. Free to try, Pro planned at $99 one-time, your own OpenAI key.",
+    "Join the CloakView Windows beta waitlist. A private AI meeting copilot with live transcription, suggested replies, no meeting bot and your own OpenAI key.",
   badge: "In development — not available yet",
   h1: "CloakView for Windows is coming",
   standfirst:
@@ -139,9 +139,9 @@ const en: WindowsDoc = {
 };
 
 const es: WindowsDoc = {
-  title: "CloakView para Windows — copiloto privado de reuniones, próximamente",
+  title: "CloakView para Windows | Copiloto de IA (beta)",
   description:
-    "CloakView para Windows está en desarrollo: un copiloto privado de reuniones donde ningún bot entra a la llamada y solo tú ves el overlay. Únete a la lista de espera para la beta. Gratis para probar, Pro previsto a $99 pago único, con tu propia clave de OpenAI.",
+    "Únete a la lista de espera de CloakView para Windows: copiloto privado de reuniones con transcripción en vivo, sugerencias, sin bots y con tu clave de OpenAI.",
   badge: "En desarrollo — aún no disponible",
   h1: "CloakView viene a Windows",
   standfirst:

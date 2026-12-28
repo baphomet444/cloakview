@@ -4,7 +4,7 @@ import { siteConfig } from "@/site.config";
 // Localización "as-needed": inglés (default) vive en la raíz sin prefijo,
 // español vive bajo /es. Reescribimos internamente a /en o /es dentro de
 // src/app/[locale] para que ambos compartan el mismo árbol de rutas.
-// Los prefijos explícitos /en y /es también se aceptan y se normalizan.
+// Las rutas públicas inglesas con /en redirigen a su URL canónica.
 
 const PUBLIC_FILE = /\.(.*)$/;
 
@@ -17,6 +17,13 @@ export default function proxy(request: NextRequest) {
     PUBLIC_FILE.test(pathname)
   ) {
     return NextResponse.next();
+  }
+
+  // Keep the existing locale-prefixed social image URL; normalize public pages.
+  if ((pathname === "/en" || pathname.startsWith("/en/")) && pathname !== "/en/opengraph-image") {
+    const canonical = request.nextUrl.clone();
+    canonical.pathname = pathname.slice(3) || "/";
+    return NextResponse.redirect(canonical, 308);
   }
 
   const isSpanish = pathname === "/es" || pathname.startsWith("/es/");
