@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 644">
+<defs>
+ <linearGradient id="amber" x1=".32" y1=".03" x2=".72" y2="1">
+  <stop stop-color="#ffbd81" stop-opacity=".49"/><stop offset=".18" stop-color="#ff7b29" stop-opacity=".24"/>
+  <stop offset=".42" stop-color="#ff6b1a" stop-opacity=".085"/><stop offset=".72" stop-color="#ff823d" stop-opacity=".18"/><stop offset="1" stop-color="#ff8b41" stop-opacity=".52"/>
+ </linearGradient>
+ <linearGradient id="edge" x2=".9" y2=".6"><stop stop-color="#fff2d9"/><stop offset=".27" stop-color="#ff7526"/><stop offset=".56" stop-color="#fff3df"/><stop offset=".83" stop-color="#ff8836"/><stop offset="1" stop-color="#ffcb98"/></linearGradient>
+ <path id="fruit" d="M278 156C275 86 334 24 406 16C411 85 350 159 278 156ZM280 192C241 192 185 133 106 178C-28 249 20 452 108 564C178 658 208 589 284 589C361 589 391 656 461 561Q513 492 535 432C419 384 409 271 509 209Q449 135 359 165C327 177 302 192 280 192Z"/>
+ <clipPath id="cut"><use href="#fruit"/></clipPath>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<g fill="none" stroke-linejoin="round">
+<use href="#fruit" stroke="#ff6118" stroke-width="14" stroke-opacity=".32" filter="url(#soft)"/>
+<use href="#fruit" transform="translate(3 5)" stroke="#ff7927" stroke-width="4" opacity=".44"/>
+<use href="#fruit" fill="url(#amber)" stroke="url(#edge)" stroke-width="1.8"/>
+<g clip-path="url(#cut)">
+ <use href="#fruit" stroke="#ff9c50" stroke-width="17" filter="url(#soft)" opacity=".66"/>
+ <path fill="#fff0d9" opacity=".07" d="M0 0H540Q464 252 0 360Z"/>
+ <path stroke="#fff2db" opacity=".25" d="M0 360Q464 252 540 0"/>
+ <path d="M100 600Q290 390 560 445" stroke="#ff8a38" stroke-width="70" filter="url(#soft)" opacity=".13"/>
+</g></g></svg>

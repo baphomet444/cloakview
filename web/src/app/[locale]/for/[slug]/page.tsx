@@ -150,6 +150,11 @@ export default async function PlatformPage({ params }: { params: Params }) {
               </li>
             ))}
             <li>
+              <Link href={locale === "en" ? "/windows" : "/es/windows"} className="hover:text-accent">
+                {locale === "en" ? "CloakView for Windows (waitlist)" : "CloakView para Windows (lista de espera)"}
+              </Link>
+            </li>
+            <li>
               <Link href={locale === "en" ? "/vs" : "/es/vs"} className="hover:text-accent">
                 {locale === "en" ? "Compare CloakView" : "Comparar CloakView"}
               </Link>

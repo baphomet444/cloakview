@@ -40,7 +40,7 @@ export function MobileMenu({ label, children }: { label: string; children: React
   }, []);
 
   return (
-    <details ref={ref} className="relative sm:hidden">
+    <details ref={ref} className="relative lg:hidden">
       <summary
         aria-label={label}
         className="tap-target inline-flex cursor-pointer list-none items-center justify-center rounded-[3px] border border-border px-2 text-foreground [&::-webkit-details-marker]:hidden"

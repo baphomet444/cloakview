@@ -56,7 +56,7 @@ export const siteConfig = {
       string | null,
 
   // --- Términos legales ---
-  LEGAL_UPDATED: "2026-12-21", // ISO date: divulgación de Vercel Analytics en privacidad/cookies
+  LEGAL_UPDATED: "2026-12-22", // ISO date: divulgación de la lista de correo / espera de Windows en privacidad
   LEGAL_JURISDICTION: "Florida, USA",
 
   locales: ["en", "es"] as const,

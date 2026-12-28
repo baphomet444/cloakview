@@ -22,7 +22,7 @@ export function HowItWorks({ dict }: { dict: Dictionary["home"]["how"] }) {
             ventana flota en el fondo en vez de recortarse contra un rectángulo.
             En pantallas angostas se recorta a la barra de pestañas, porque los
             paneles asomando a la mitad se leen como un error. */}
-        <figure className="mt-12 w-full">
+        <figure className="cv-how-image mt-12 w-full">
           <Image
             src="/media/panels-band-bleed-crop.jpg"
             alt={dict.bandAlt}

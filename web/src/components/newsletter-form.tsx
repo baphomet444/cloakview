@@ -19,10 +19,14 @@ export function NewsletterForm({
   dict,
   locale,
   source,
+  list,
 }: {
   dict: Dictionary["newsletter"];
   locale: Locale;
   source: string;
+  /** Lista concreta (p. ej. "windows"): viaja al proveedor como metadato para
+      poder separar la cohorte de la lista general. */
+  list?: string;
 }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -35,12 +39,12 @@ export function NewsletterForm({
       const response = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, locale }),
+        body: JSON.stringify({ email, locale, ...(list ? { list } : {}) }),
       });
       if (response.ok) {
         setStatus("done");
         setEmail("");
-        track("newsletter_signup", { from: source });
+        track(list === "windows" ? "windows_waitlist_signup" : "newsletter_signup", { from: source });
         return;
       }
       if (response.status === 400) return setStatus("invalid");

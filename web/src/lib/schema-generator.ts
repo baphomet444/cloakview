@@ -1,7 +1,7 @@
 import { siteConfig, SOCIAL_SAME_AS, type Locale } from "@/site.config";
 
 /**
- * JSON-LD `SoftwareApplication` for the layout. Every claim matches what the site says
+ * JSON-LD `SoftwareApplication` for relevant macOS product pages. Every claim matches what the site says
  * elsewhere (pricing, download and features copy).
  *
  * Availability and the download URL are added only once a release is published, which
@@ -15,6 +15,7 @@ export function generateSoftwareApplicationSchema(locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": `${siteConfig.url}/#mac-app`,
     name: siteConfig.name,
     description: siteConfig.tagline[locale],
     url: locale === "en" ? siteConfig.url : `${siteConfig.url}/es`,
@@ -39,7 +40,7 @@ export function generateSoftwareApplicationSchema(locale: Locale) {
         description: isSpanish
           ? "App gratuita. Sin suscripción y sin cuenta; usa tu propia clave de OpenAI."
           : "Free app. No subscription, no account; uses your own OpenAI key.",
-        ...(released ? { availability: "https://schema.org/InStock", url: siteConfig.GITHUB_RELEASES } : {}),
+        ...(released ? { availability: "https://schema.org/InStock", url: `${siteConfig.url}${isSpanish ? "/es" : ""}/download` } : {}),
       },
       ...(siteConfig.PRO_CHECKOUT_URL
         ? [
@@ -55,18 +56,18 @@ export function generateSoftwareApplicationSchema(locale: Locale) {
           ]
         : []),
     ],
-    ...(released ? { downloadUrl: siteConfig.GITHUB_RELEASES } : {}),
+    ...(released ? { downloadUrl: `${siteConfig.url}${siteConfig.DOWNLOAD_URL}` } : {}),
     featureList: isSpanish
       ? [
           "Transcripción en directo",
-          "Overlay privado, invisible al compartir pantalla",
+          "Overlay privado, fuera de la ventana compartida",
           "Tu propia clave de API",
           "Local-first",
           "Funciona junto a Zoom, Teams y Google Meet",
         ]
       : [
           "Live transcription",
-          "Private overlay, invisible in screen sharing",
+          "Private overlay, kept out of the shared window",
           "Bring your own API key",
           "Local-first",
           "Works alongside Zoom, Teams and Google Meet",
@@ -112,7 +113,7 @@ export function generateOrganizationSchema(locale: Locale) {
         "@id": `${siteConfig.url}/#website`,
         name: siteConfig.name,
         url: siteConfig.url,
-        inLanguage: locale,
+        inLanguage: ["en", "es"],
         publisher: { "@id": `${siteConfig.url}/#organization` },
       },
     ],
