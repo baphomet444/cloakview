@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getDictionary } from "@/lib/get-dictionary";
 import type { Locale } from "@/site.config";
 import { absoluteUrl, ogImages, ogLocale, twitterCard } from "@/lib/seo";
+import { MeetingSandbox } from "@/components/meeting-sandbox";
 import { ProductTour } from "@/components/product-tour";
 import { Hero } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
@@ -50,6 +51,7 @@ export default async function HomePage({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: softwareApplicationJsonLd(locale) }} />
       <Hero dict={dict.home.hero} locale={locale} />
+      <MeetingSandbox locale={locale} />
       <ProductTour locale={locale} />
       <HowItWorks dict={dict.home.how} />
       <FeaturesGrid dict={dict.home.features} />

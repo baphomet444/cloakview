@@ -1,3 +1,4 @@
+import { MeetingSandbox } from "@/components/meeting-sandbox";
 import { ProductTour } from "@/components/product-tour";
 import { Hero } from "@/components/hero";
 import type { Metadata } from "next";
@@ -64,6 +65,7 @@ export default async function WindowsPage({ params }: { params: Params }) {
         dangerouslySetInnerHTML={{ __html: faqPageJsonLd([{ title: doc.h1, items: doc.faq }]) }}
       />
       <Hero locale={locale} dict={dict.home.hero} windows/>
+      <MeetingSandbox locale={locale} windows />
       <ProductTour locale={locale} windows />
       <article className="mx-auto max-w-5xl px-6 py-14">
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
