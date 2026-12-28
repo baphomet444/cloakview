@@ -182,3 +182,30 @@ test("list=windows viaja como metadato windows-waitlist; valores desconocidos se
     clearEnv();
   }
 });
+
+test("provider errors log only the allowlisted code, never provider detail or PII", async () => {
+  clearEnv();
+  process.env.NEWSLETTER_ENDPOINT = "https://api.example.test/subscribers";
+  const originalError = console.error;
+  const logs: string[] = [];
+  console.error = (...args: unknown[]) => logs.push(args.map(String).join(" "));
+  try {
+    for (const [i, code] of ["newsletter_not_accepting_subscribers", "pii@example.com"].entries()) {
+      const spy = stubFetch(Response.json({ code, detail: "secret detail", email: "pii@example.com" }, { status: 400 }));
+      try {
+        const result = await POST(request({ email: "test@example.com" }, `203.0.113.${70 + i}`));
+        assert.equal(result.status, 502);
+        assert.deepEqual(await result.json(), { error: "upstream-error" });
+      } finally {
+        spy.restore();
+      }
+    }
+    assert.deepEqual(logs, [
+      "[subscribe] provider responded 400 code=newsletter_not_accepting_subscribers",
+      "[subscribe] provider responded 400 code=unknown",
+    ]);
+  } finally {
+    console.error = originalError;
+    clearEnv();
+  }
+});
