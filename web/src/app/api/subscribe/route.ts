@@ -65,13 +65,13 @@ export async function POST(request: Request): Promise<Response> {
     return json({ error: "bad-request" }, 400);
   }
 
-  const raw = typeof body === "object" && body !== null ? (body as { email?: unknown }) : {};
+  const raw = typeof body === "object" && body !== null ? (body as { email?: unknown; locale?: unknown; list?: unknown }) : {};
   const email = typeof raw.email === "string" ? raw.email.trim().toLowerCase() : "";
   if (!EMAIL.test(email) || email.length > 254) return json({ error: "invalid-email" }, 400);
-  const locale = (body as { locale?: unknown }).locale === "es" ? "es" : "en";
+  const locale = raw.locale === "es" ? "es" : "en";
   // Lista concreta opcional, con whitelist: solo valores conocidos viajan al
   // proveedor, nunca texto libre del visitante.
-  const list = (body as { list?: unknown }).list === "windows" ? "windows-waitlist" : null;
+  const list = raw.list === "windows" ? "windows-waitlist" : null;
 
   // El nombre del campo cambia por proveedor (Buttondown usa `email_address`); el
   // resto del payload es el mismo para todos.
@@ -107,8 +107,26 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   if (!upstream.ok) {
-    // El cuerpo del proveedor puede traer detalles útiles en el log, nunca al visitante.
-    console.error(`[subscribe] provider responded ${upstream.status}`);
+    // Log only known machine-readable codes. Provider details can contain
+    // personal data or credentials; never log or return the raw response.
+    const knownCodes = new Set([
+      "email_already_exists", "email_blocked", "email_empty", "email_invalid",
+      "invalid_input", "ip_address_spammy", "metadata_invalid",
+      "newsletter_not_accepting_subscribers", "rate_limited",
+      "subscriber_already_exists", "subscriber_blocked", "subscriber_suppressed",
+      "subscriber_type_invalid", "feature_disabled", "permission_denied",
+    ]);
+    let code = "unknown";
+    try {
+      const error: unknown = await upstream.json();
+      const candidate = typeof error === "object" && error !== null
+        ? (error as { code?: unknown }).code
+        : undefined;
+      if (typeof candidate === "string" && knownCodes.has(candidate)) code = candidate;
+    } catch {
+      // Some providers return non-JSON errors.
+    }
+    console.error(`[subscribe] provider responded ${upstream.status} code=${code}`);
     return json({ error: "upstream-error" }, 502);
   }
 
