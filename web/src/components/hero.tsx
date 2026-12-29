@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Dictionary } from "@/lib/get-dictionary";
 import type { Locale } from "@/site.config";
 import { DownloadButton } from "@/components/download-button";
+import { sandboxCopy } from "@/lib/sandbox-demo";
 import { MeetingPreview } from "@/components/meeting-preview";
 
 export function Hero({dict,locale,windows=false}:{dict:Dictionary["home"]["hero"];locale:Locale;windows?:boolean}) {
@@ -21,6 +22,7 @@ export function Hero({dict,locale,windows=false}:{dict:Dictionary["home"]["hero"
             <DownloadButton label={dict.ctaDownload} soonLabel={dict.ctaSoon}/>
             <Link href={prefix+"/windows"}>{es?"¿Usas Windows?":"On Windows?"} →</Link>
           </>}
+          <a className="btn btn-secondary" href="#sandbox">▷ {sandboxCopy[locale].launch}</a>
         </div>
         <p className="cv-note">{windows?(es?"Registro gratuito. Te avisaremos cuando abra la beta.":"Free to join. Get an email when the beta opens."):dict.platformsNote}</p>
         {!windows && <a className="cv-explore" href="#how-it-works">↓ &nbsp;{dict.ctaHow}</a>}

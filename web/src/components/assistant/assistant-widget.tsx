@@ -221,6 +221,7 @@ export function AssistantWidget({ dict, locale }: { dict: AssistantDict; locale:
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
+        data-cloakview-assistant-launcher
         aria-label={open ? dict.close : dict.open}
         className="flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/30 transition-transform hover:scale-105"
       >
